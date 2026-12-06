@@ -4,15 +4,36 @@
   const photoImages = Array.from(document.querySelectorAll(".photo img"));
   if (!photoImages.length) return;
 
-  const photos = photoImages.map((img) => {
+  const photos = [];
+  const photoIndexes = new Map();
+
+  photoImages.forEach((img) => {
     const figure = img.closest("figure");
     const caption = figure?.querySelector(".photo-caption")?.textContent.trim() || "";
     const alt = img.getAttribute("alt")?.trim() || "";
-    return {
+    const docCount = Number(img.dataset.docCount || 0);
+    const docBase = img.dataset.docBase || "";
+    const docTitle = img.dataset.docTitle || caption || "Document";
+    const isDoc = docCount > 1 && Boolean(docBase);
+
+    photoIndexes.set(img, photos.length);
+    photos.push({
       src: img.currentSrc || img.src,
       alt,
-      caption: caption || alt || "Photo",
-    };
+      caption: isDoc ? `${docTitle} \u00b7 page 1 of ${docCount}` : caption || alt || "Photo",
+    });
+
+    // Every remaining page of a long document follows its cover, so the
+    // whole thing can be read in the viewer without filling the page.
+    if (isDoc) {
+      for (let page = 2; page <= docCount; page += 1) {
+        photos.push({
+          src: `${docBase}${String(page).padStart(2, "0")}.jpg`,
+          alt: `${docTitle}, page ${page} of ${docCount}`,
+          caption: `${docTitle} \u00b7 page ${page} of ${docCount}`,
+        });
+      }
+    }
   });
 
   const supportsDialog =
@@ -51,6 +72,8 @@
 
   const viewerImage = viewer.querySelector(".photo-viewer__image");
   const viewerStage = viewer.querySelector(".photo-viewer__stage");
+  const viewerImageEl = viewer.querySelector(".photo-viewer__image");
+  viewerImageEl.title = "Click to zoom";
   const viewerCanvas = viewer.querySelector(".photo-viewer__canvas");
   const viewerCaption = viewer.querySelector(".photo-viewer__caption");
   const viewerCount = viewer.querySelector(".photo-viewer__count");
@@ -110,6 +133,7 @@
     }
 
     viewerImage.classList.add("is-ready");
+    viewer.classList.toggle("is-zoomed", zoomIndex > fitZoomIndex);
     updateZoomControls();
 
     requestAnimationFrame(() => {
@@ -148,6 +172,7 @@
     fitHeight = 0;
     zoomIndex = fitZoomIndex;
     viewerImage.classList.remove("is-ready");
+    viewer.classList.remove("is-zoomed");
     viewerImage.style.width = "";
     viewerImage.style.height = "";
     viewerStage.style.overflowX = "hidden";
@@ -204,6 +229,13 @@
     applyZoom();
   };
 
+  // Click the page once to open it, again to zoom in far enough to read it.
+  const toggleZoom = () => {
+    if (!fitWidth || !fitHeight) return;
+    zoomIndex = zoomIndex === fitZoomIndex ? 5 : fitZoomIndex;
+    applyZoom();
+  };
+
   const cleanup = () => {
     clearTimeout(resizeTimer);
     document.documentElement.classList.remove("is-viewing-photo");
@@ -218,7 +250,8 @@
     cleanup();
   };
 
-  photoImages.forEach((img, index) => {
+  photoImages.forEach((img) => {
+    const index = photoIndexes.get(img);
     const link = document.createElement("a");
     link.className = "photo-button";
     link.href = img.currentSrc || img.src;
@@ -249,6 +282,7 @@
   zoomOutButton.addEventListener("click", () => changeZoom(-1));
   zoomInButton.addEventListener("click", () => changeZoom(1));
   zoomResetButton.addEventListener("click", resetZoom);
+  viewerImage.addEventListener("click", toggleZoom);
 
   viewer.addEventListener("click", (event) => {
     if (event.target === viewer) closeViewer();

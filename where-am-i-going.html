@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Where am I going &mdash; Params Careers Portfolio</title>
-  <meta name="description" content="Where am I going &mdash; a blank page in the Params Careers Portfolio notebook.">
+  <meta name="description" content="Where am I going &mdash; four dated goals on embedded systems, networking, work-life balance and study discipline, plus a reading list. Part of the Params Careers Portfolio.">
   <meta name="theme-color" content="#e8e2d6">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/caveat-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/kalam-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="desk desk-going">
+<body class="desk desk-going" data-egg="cd">
   <a class="skip-link" href="#main">Skip to the good part</a>
 
   <div class="page" id="top">
@@ -33,21 +33,109 @@
       </header>
 
       <main id="main">
-        <section class="subpage" aria-labelledby="page-title">
+        <article class="subpage notes-page" aria-labelledby="page-title">
           <header class="subpage-head">
             <p class="kicker">Portfolio &middot; page 07 / 07</p>
             <h1 id="page-title">Where am I going</h1>
+            <p class="subpage-intro">Throughout the Careers Lab module, I have recognised that professional development extends beyond technical competence. Although programming and problem-solving remain my strongest abilities, my communication, interpersonal skills and self-management require further development. I want employers to perceive me as a reliable, technically competent and adaptable individual who demonstrates initiative and a willingness to learn.</p>
           </header>
 
-          <div class="blank-sheet">
-            <p class="blank-note">This page is intentionally blank for now.<span>notes to follow</span></p>
+          <div class="entries">
+
+            <section class="entry" aria-labelledby="goal-embedded">
+              <header class="entry-head">
+                <span class="entry-num" aria-hidden="true">01</span>
+                <div>
+                  <h2 id="goal-embedded">Develop practical expertise in embedded systems</h2>
+                  <p class="entry-topic">Target &middot; 21 June 2027</p>
+                </div>
+              </header>
+
+              <p>I aim to complete at least two independent embedded systems projects incorporating skills such as soldering, logic analysis, industry-standard microcontrollers, embedded C and real-time operating systems (RTOS). I will dedicate at least two hours weekly to practical development and document completed projects on GitHub, strengthening both my technical competence and professional portfolio.</p>
+            </section>
+
+            <section class="entry" aria-labelledby="goal-network">
+              <header class="entry-head">
+                <span class="entry-num" aria-hidden="true">02</span>
+                <div>
+                  <h2 id="goal-network">Expand my professional network</h2>
+                  <p class="entry-topic">Target &middot; 28 February 2027</p>
+                </div>
+              </header>
+
+              <p>I aim to reach 125 LinkedIn connections and attend at least three professional or social networking events. This will help me develop interpersonal confidence, gain industry insights and establish meaningful professional relationships beyond my immediate academic environment.</p>
+            </section>
+
+            <section class="entry" aria-labelledby="goal-balance">
+              <header class="entry-head">
+                <span class="entry-num" aria-hidden="true">03</span>
+                <div>
+                  <h2 id="goal-balance">Establish a sustainable work&ndash;life balance</h2>
+                  <p class="entry-topic">Target &middot; 31 March 2027</p>
+                </div>
+              </header>
+
+              <p>Following the intensity of the International Baccalaureate, I recognise the importance of rebuilding sustainable working habits. I aim to follow a structured weekly routine for at least eight consecutive weeks, incorporating academic commitments, recreational activities and adequate rest. I will review my progress weekly to maintain consistency and prevent burnout.</p>
+            </section>
+
+            <section class="entry" aria-labelledby="goal-academic">
+              <header class="entry-head">
+                <span class="entry-num" aria-hidden="true">04</span>
+                <div>
+                  <h2 id="goal-academic">Improve academic performance and study discipline</h2>
+                  <p class="entry-topic">Target &middot; 30 May 2027</p>
+                </div>
+              </header>
+
+              <p>I aim to improve my overall academic average by at least five percentage points compared with my first-semester results. To achieve this, I will complete at least five focused independent study sessions each week, revise material ahead of lectures and regularly assess my understanding through practice questions and feedback.</p>
+            </section>
+
+            <section class="entry" aria-labelledby="entry-resources">
+              <header class="entry-head">
+                <div>
+                  <h2 id="entry-resources">Reading and resource list</h2>
+                  <p class="entry-topic">What I'll be learning from along the way</p>
+                </div>
+              </header>
+
+              <div class="resource-scroll">
+                <table class="resource-table">
+                  <caption class="sr-only">Reading and resource list, with the goals each resource supports</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Resource</th>
+                      <th scope="col">Type</th>
+                      <th scope="col">Goal</th>
+                      <th scope="col">Relevance</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">hoff._world</th>
+                      <td>YouTube</td>
+                      <td>1</td>
+                      <td>Develop practical knowledge of embedded systems, hardware debugging and industry-standard engineering practices.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">UnJaded Jade</th>
+                      <td>YouTube</td>
+                      <td>3, 4</td>
+                      <td>Learn from her experiences of adapting to university in a different country, managing academic pressure and establishing sustainable study habits.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="resource-note">Goal numbers refer to the targets above.</p>
+            </section>
+
           </div>
 
           <nav class="page-nav" aria-label="Page navigation">
             <a href="how-i-developed-this-year.html">&larr; How I developed this year</a>
             <a href="index.html">Contents &rarr;</a>
           </nav>
-        </section>
+        </article>
       </main>
 
       <footer class="site-footer">
@@ -62,5 +150,6 @@
 
     </div>
   </div>
+  <script src="easter-eggs.js" defer></script>
 </body>
 </html>
