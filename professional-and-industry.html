@@ -14,6 +14,24 @@
 <body class="desk desk-professional" data-egg="coffee">
   <a class="skip-link" href="#main">Skip to the good part</a>
 
+  <button class="a11y-trigger" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options" data-a11y-trigger>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="4.4" r="1.9"/>
+      <path d="M4.2 8.3c5.2 1.5 10.4 1.5 15.6 0"/>
+      <path d="M12 10.4v5.1m0 0-3.3 5.6m3.3-5.6 3.3 5.6"/>
+    </svg>
+    <span>Accessibility</span>
+  </button>
+  <section class="a11y-panel" id="a11y-panel" aria-label="Accessibility options" hidden>
+    <h2 class="a11y-title">Accessibility</h2>
+    <label class="a11y-row"><input type="checkbox" data-a11y-toggle="large-text"> <span>Larger text</span></label>
+    <label class="a11y-row"><input type="checkbox" data-a11y-toggle="contrast"> <span>High contrast</span></label>
+    <label class="a11y-row"><input type="checkbox" data-a11y-toggle="calm"> <span>Reduce motion</span></label>
+    <label class="a11y-row"><input type="checkbox" data-a11y-toggle="underline"> <span>Underline links</span></label>
+    <p class="a11y-note">Saved in this browser.</p>
+    <button class="a11y-reset" type="button" data-a11y-reset>Reset</button>
+  </section>
+
   <div class="page" id="top">
     <div class="page-inner">
 
@@ -114,6 +132,7 @@
     </div>
   </div>
   <script src="viewer.js" defer></script>
+  <script src="site.js" defer></script>
   <script src="easter-eggs.js" defer></script>
 </body>
 </html>

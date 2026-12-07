@@ -14,6 +14,24 @@
 <body class="desk desk-home" data-egg="hint">
   <a class="skip-link" href="#main">Skip to the good part</a>
 
+  <button class="a11y-trigger" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options" data-a11y-trigger>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="4.4" r="1.9"/>
+      <path d="M4.2 8.3c5.2 1.5 10.4 1.5 15.6 0"/>
+      <path d="M12 10.4v5.1m0 0-3.3 5.6m3.3-5.6 3.3 5.6"/>
+    </svg>
+    <span>Accessibility</span>
+  </button>
+  <section class="a11y-panel" id="a11y-panel" aria-label="Accessibility options" hidden>
+    <h2 class="a11y-title">Accessibility</h2>
+    <label class="a11y-row"><input type="checkbox" data-a11y-toggle="large-text"> <span>Larger text</span></label>
+    <label class="a11y-row"><input type="checkbox" data-a11y-toggle="contrast"> <span>High contrast</span></label>
+    <label class="a11y-row"><input type="checkbox" data-a11y-toggle="calm"> <span>Reduce motion</span></label>
+    <label class="a11y-row"><input type="checkbox" data-a11y-toggle="underline"> <span>Underline links</span></label>
+    <p class="a11y-note">Saved in this browser.</p>
+    <button class="a11y-reset" type="button" data-a11y-reset>Reset</button>
+  </section>
+
   <div class="page" id="top">
     <div class="page-inner">
 
@@ -83,6 +101,7 @@
             <div class="sketch-stage">
               <div class="sketch-image">
                 <img src="assets/arduino-uno.webp" width="1092" height="814" alt="Hand-drawn pencil sketch of an Arduino Uno with seven handwritten labels around it, pointing to the microcontroller, USB port, TX and RX LEDs, barrel jack, digital pins, crystal and ICSP header.">
+                <span class="sketch-led" aria-hidden="true"></span>
                 <span class="marker" style="--mx:31.8%;--my:37.5%" aria-hidden="true">1</span>
                 <span class="marker" style="--mx:14.2%;--my:35.6%" aria-hidden="true">2</span>
                 <span class="marker" style="--mx:40.4%;--my:38.1%" aria-hidden="true">3</span>
@@ -94,32 +113,32 @@
 
               <svg class="leaders" viewBox="0 0 1400 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <g>
-                  <path d="M504 88 C508 170 520 240 525 308"/>
-                  <path d="M226 314 C290 318 332 330 366 342"/>
-                  <path d="M812 88 C760 160 690 250 628 320"/>
-                  <path d="M226 605 C292 607 340 610 385 604"/>
-                  <path d="M1176 190 C1100 188 1040 191 994 194"/>
-                  <path d="M226 445 C320 448 428 452 502 445"/>
-                  <path d="M1176 407 C1110 405 1060 407 1026 408"/>
+                  <path class="leader" data-leader="about" d="M504 88 C508 170 520 240 525 308"/>
+                  <path class="leader" data-leader="learn" d="M226 314 C290 318 332 330 366 342"/>
+                  <path class="leader" data-leader="others" d="M812 88 C760 160 690 250 628 320"/>
+                  <path class="leader" data-leader="professional" d="M226 605 C292 607 340 610 385 604"/>
+                  <path class="leader" data-leader="beyond" d="M1176 190 C1100 188 1040 191 994 194"/>
+                  <path class="leader" data-leader="developed" d="M226 445 C320 448 428 452 502 445"/>
+                  <path class="leader" data-leader="going" d="M1176 407 C1110 405 1060 407 1026 408"/>
                 </g>
                 <g class="leader-dots">
-                  <circle cx="525" cy="308" r="4.5"/>
-                  <circle cx="366" cy="342" r="4.5"/>
-                  <circle cx="628" cy="320" r="4.5"/>
-                  <circle cx="385" cy="604" r="4.5"/>
-                  <circle cx="994" cy="194" r="4.5"/>
-                  <circle cx="502" cy="445" r="4.5"/>
-                  <circle cx="1026" cy="408" r="4.5"/>
+                  <circle class="leader-dot" data-leader="about" cx="525" cy="308" r="4.5"/>
+                  <circle class="leader-dot" data-leader="learn" cx="366" cy="342" r="4.5"/>
+                  <circle class="leader-dot" data-leader="others" cx="628" cy="320" r="4.5"/>
+                  <circle class="leader-dot" data-leader="professional" cx="385" cy="604" r="4.5"/>
+                  <circle class="leader-dot" data-leader="beyond" cx="994" cy="194" r="4.5"/>
+                  <circle class="leader-dot" data-leader="developed" cx="502" cy="445" r="4.5"/>
+                  <circle class="leader-dot" data-leader="going" cx="1026" cy="408" r="4.5"/>
                 </g>
               </svg>
 
-              <a class="callout callout-top" href="about-me.html" style="left:36%;top:6.8%" title="About Me — the ATmega328P microcontroller">About Me</a>
-              <a class="callout callout-left" href="learn-more.html" style="left:16%;top:31.4%" title="Learn More — the USB port">Learn More</a>
-              <a class="callout callout-top" href="what-i-learned-from-others.html" style="left:58%;top:6.8%" title="What I learned from others — the TX and RX LEDs">What I learned from others</a>
-              <a class="callout callout-left" href="professional-and-industry.html" style="left:16%;top:60.5%" title="Professional and Industry — the DC barrel jack">Professional and Industry</a>
-              <a class="callout callout-right" href="beyond-the-classroom.html" style="left:83.8%;top:18.5%" title="Beyond the classroom — the digital pin headers">Beyond the classroom</a>
-              <a class="callout callout-left" href="how-i-developed-this-year.html" style="left:16%;top:44.5%" title="How I developed this year — the 16 MHz crystal">How I developed this year</a>
-              <a class="callout callout-right" href="where-am-i-going.html" style="left:83.8%;top:40.7%" title="Where am I going — the ICSP header">Where am I going</a>
+              <a class="callout callout-top" data-leader="about" href="about-me.html" style="left:36%;top:6.8%" title="About Me — the ATmega328P microcontroller">About Me</a>
+              <a class="callout callout-left" data-leader="learn" href="learn-more.html" style="left:16%;top:31.4%" title="Learn More — the USB port">Learn More</a>
+              <a class="callout callout-top" data-leader="others" href="what-i-learned-from-others.html" style="left:58%;top:6.8%" title="What I learned from others — the TX and RX LEDs">What I learned from others</a>
+              <a class="callout callout-left" data-leader="professional" href="professional-and-industry.html" style="left:16%;top:60.5%" title="Professional and Industry — the DC barrel jack">Professional and Industry</a>
+              <a class="callout callout-right" data-leader="beyond" href="beyond-the-classroom.html" style="left:83.8%;top:18.5%" title="Beyond the classroom — the digital pin headers">Beyond the classroom</a>
+              <a class="callout callout-left" data-leader="developed" href="how-i-developed-this-year.html" style="left:16%;top:44.5%" title="How I developed this year — the 16 MHz crystal">How I developed this year</a>
+              <a class="callout callout-right" data-leader="going" href="where-am-i-going.html" style="left:83.8%;top:40.7%" title="Where am I going — the ICSP header">Where am I going</a>
             </div>
 
             <ol class="sketch-key" aria-label="Portfolio pages pinned to the board">
@@ -149,6 +168,7 @@
 
     </div>
   </div>
+  <script src="site.js" defer></script>
   <script src="easter-eggs.js" defer></script>
 </body>
 </html>

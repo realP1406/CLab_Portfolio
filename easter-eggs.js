@@ -177,11 +177,14 @@
   if (!cfg) return;
 
   var SEED_SIZE = 50;
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduced =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.classList.contains("a11y-calm");
   var isHint = key === "hint";
   var timer = null;
   var overlay = null;
   var seedBtn = null;
+  var hintBox = null;
 
   function icon(name) {
     return ICONS[name] || "";
@@ -211,25 +214,55 @@
     return frag;
   }
 
+  /* Layout offsets, not getBoundingClientRect: the sheet is mid-turn when
+     this runs, and a rotated rect is narrower than the paper actually is. */
   function pageGap(side) {
     var page = document.querySelector(".page");
-    if (!page) return window.innerWidth;
-    var rect = page.getBoundingClientRect();
-    return side === "right" ? window.innerWidth - rect.right : rect.left;
+    if (!page) return 0;
+    var left = page.offsetLeft;
+    var right = left + page.offsetWidth;
+    var gap = side === "right" ? document.documentElement.clientWidth - right : left;
+    return Math.max(0, gap);
+  }
+
+  /* The spot is rolled once and then kept, so scrolling never moves the
+     icon and a resize re-measures the desk instead of re-rolling it. */
+  function rollSeed() {
+    if (!seedBtn) return;
+    var side = Math.random() < 0.5 ? "left" : "right";
+    seedBtn.dataset.side = side;
+    seedBtn.dataset.share = String(Math.random());
+    seedBtn.dataset.top = String(
+      side === "left" ? 0.34 + Math.random() * 0.38 : 0.14 + Math.random() * 0.26
+    );
   }
 
   function placeSeed() {
     if (!seedBtn || isHint) return;
-    var side = Math.random() < 0.5 ? "left" : "right";
-    var gap = pageGap(side);
-    var edge = 8;
-    var offset = gap >= SEED_SIZE + edge * 2
-      ? edge + Math.random() * (gap - SEED_SIZE - edge * 2)
-      : Math.max(2, gap / 2 - SEED_SIZE / 2);
+    if (!seedBtn.dataset.side) rollSeed();
 
-    seedBtn.style.top = (side === "left" ? 32 + Math.random() * 46 : 12 + Math.random() * 26) + "vh";
-    seedBtn.style.left = side === "left" ? offset.toFixed(0) + "px" : "auto";
-    seedBtn.style.right = side === "right" ? offset.toFixed(0) + "px" : "auto";
+    var side = seedBtn.dataset.side === "right" ? "right" : "left";
+    var share = parseFloat(seedBtn.dataset.share || "0.5");
+    var topShare = parseFloat(seedBtn.dataset.top || "0.4");
+    var gap = pageGap(side);
+    var edge = 10;
+    var offset =
+      gap >= SEED_SIZE + edge * 2
+        ? edge + share * (gap - SEED_SIZE - edge * 2)
+        : Math.max(0, (gap - SEED_SIZE) / 2);
+
+    var top = window.innerHeight * topShare;
+    top = Math.min(Math.max(top, 76), Math.max(76, window.innerHeight - SEED_SIZE - 90));
+
+    seedBtn.style.top = Math.round(top) + "px";
+    seedBtn.style.left = side === "left" ? Math.round(offset) + "px" : "auto";
+    seedBtn.style.right = side === "right" ? Math.round(offset) + "px" : "auto";
+  }
+
+  function placeHint() {
+    if (!hintBox) return;
+    hintBox.style.bottom = "12vh";
+    hintBox.style.right = Math.max(10, pageGap("right") / 2 - 40) + "px";
   }
 
   function buildSeed() {
@@ -246,18 +279,17 @@
       return;
     }
 
-    var box = document.createElement("div");
-    box.className = "egg-hint";
-    box.innerHTML =
+    hintBox = document.createElement("div");
+    hintBox.className = "egg-hint";
+    hintBox.innerHTML =
       '<span class="egg-click" aria-hidden="true">click me</span>' +
       '<svg class="egg-arrow" viewBox="0 0 54 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
       '<path d="M3 13c13-1 24 2 34 8"/>' +
       '<path d="M31 15l7 6-9 2"/>' +
       "</svg>";
-    box.appendChild(seedBtn);
-    document.body.appendChild(box);
-    box.style.bottom = "13vh";
-    box.style.right = Math.max(4, pageGap("right") / 2 - 40) + "px";
+    hintBox.appendChild(seedBtn);
+    document.body.appendChild(hintBox);
+    placeHint();
   }
 
   function close() {
@@ -276,6 +308,7 @@
         seedBtn.style.opacity = "0";
         window.setTimeout(function () {
           if (!seedBtn) return;
+          rollSeed();
           placeSeed();
           seedBtn.style.opacity = "";
         }, 240);
@@ -358,11 +391,23 @@
   });
 
   var resizeTimer = null;
+  function reposition() {
+    if (isHint) placeHint();
+    else placeSeed();
+  }
+
   window.addEventListener("resize", function () {
-    if (isHint || !seedBtn) return;
     window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(placeSeed, 160);
+    resizeTimer = window.setTimeout(reposition, 140);
   });
 
   buildSeed();
+  window.requestAnimationFrame(reposition);
+  window.addEventListener("load", reposition);
+
+  /* measure again whenever the sheet itself changes size */
+  if (typeof window.ResizeObserver === "function") {
+    var sheet = document.querySelector(".page");
+    if (sheet) new window.ResizeObserver(reposition).observe(sheet);
+  }
 })();
