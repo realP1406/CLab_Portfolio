@@ -471,7 +471,9 @@
       svg = node("svg", {
         class: "pencil-frame",
         "aria-hidden": "true",
-        focusable: "false"
+        focusable: "false",
+        /* stretch to the box: a stale viewBox must never shift the border */
+        preserveAspectRatio: "none"
       });
       section.appendChild(svg);
     }
@@ -483,6 +485,7 @@
     var width = section.offsetWidth;
     var height = section.offsetHeight;
     if (!width || !height) return;
+    section.__frameBox = width + "x" + height;
 
     svg.setAttribute(
       "viewBox",
@@ -494,14 +497,31 @@
     var rc = window.rough.svg(svg);
     var seed = Number(section.getAttribute("data-pencil")) || 1;
 
-    svg.appendChild(rc.rectangle(0, 0, width, height, opt({
-      seed: seed, roughness: 2.4, bowing: 1.4, strokeWidth: 1.5, stroke: "#3b3830"
+    /* A rectangle with very long sides makes rough.js bow the line far
+       from the edge, and the border then crosses the text. Walk each
+       side in short steps so every wobble stays local. */
+    function frame(x0, y0, x1, y1) {
+      var points = [];
+      var step = 110;
+      var x, y;
+      for (x = x0; x < x1; x += step) points.push([x, y0]);
+      points.push([x1, y0]);
+      for (y = y0; y < y1; y += step) points.push([x1, y]);
+      points.push([x1, y1]);
+      for (x = x1; x > x0; x -= step) points.push([x, y1]);
+      points.push([x0, y1]);
+      for (y = y1; y > y0; y -= step) points.push([x0, y]);
+      return points;
+    }
+
+    svg.appendChild(rc.polygon(frame(-4, -4, width + 4, height + 4), opt({
+      seed: seed, roughness: 1.4, bowing: 1, strokeWidth: 1.5, stroke: "#3b3830"
     })));
-    svg.appendChild(rc.rectangle(3, 3, width, height, opt({
-      seed: seed + 31, roughness: 3.2, bowing: 1.8, strokeWidth: 0.8, stroke: "rgba(59, 56, 48, 0.42)"
+    svg.appendChild(rc.polygon(frame(-1, -1, width + 1, height + 1), opt({
+      seed: seed + 31, roughness: 1.8, bowing: 1.2, strokeWidth: 0.8, stroke: "rgba(59, 56, 48, 0.42)"
     })));
-    svg.appendChild(rc.rectangle(-2, -1, width, height, opt({
-      seed: seed + 67, roughness: 3.6, bowing: 1.6, strokeWidth: 0.7, stroke: "rgba(59, 56, 48, 0.3)"
+    svg.appendChild(rc.polygon(frame(-6, -6, width + 2, height + 2), opt({
+      seed: seed + 67, roughness: 2, bowing: 1.2, strokeWidth: 0.7, stroke: "rgba(59, 56, 48, 0.3)"
     })));
 
     var marks = svg.querySelectorAll("path");
@@ -620,6 +640,23 @@
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(redraw, 220);
   });
+
+  /* a section can change width without a window resize (scrollbar,
+     a font swap), so watch the boxes themselves too */
+  if (typeof window.ResizeObserver === "function") {
+    var observer = new window.ResizeObserver(function (entries) {
+      var stale = entries.some(function (entry) {
+        var box = entry.target.offsetWidth + "x" + entry.target.offsetHeight;
+        return entry.target.__frameBox !== box;
+      });
+      if (!stale) return;
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(redraw, 140);
+    });
+    Array.prototype.forEach.call(sections, function (section) {
+      observer.observe(section);
+    });
+  }
 
   window.addEventListener("load", redraw);
 

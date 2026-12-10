@@ -2999,6 +2999,23 @@ body.egg-open {
   100% { opacity: 0; stroke-dashoffset: 0; }
 }
 
+/* narrow screens: the sketch sits in its own band above the text,
+   so long headings get the full width instead of a thin column */
+@media (max-width: 820px) {
+  [data-pencil] :is(.entry-head, .profile-block-head),
+  [data-pencil] .section-head {
+    min-height: 0;
+    padding-top: 66px;
+    padding-right: 0;
+  }
+
+  .doodle {
+    top: 8px;
+    right: 6px;
+    width: 88px;
+  }
+}
+
 @media (max-width: 640px) {
   .entry[data-pencil],
   .profile-block[data-pencil],
@@ -3008,14 +3025,13 @@ body.egg-open {
 
   [data-pencil] :is(.entry-head, .profile-block-head),
   [data-pencil] .section-head {
-    min-height: 74px;
-    padding-right: 86px;
+    padding-top: 58px;
   }
 
   .doodle {
-    top: 10px;
-    right: 8px;
-    width: 84px;
+    top: 6px;
+    right: 4px;
+    width: 76px;
   }
 }
 
