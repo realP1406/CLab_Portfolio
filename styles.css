@@ -2659,28 +2659,40 @@ body.egg-open {
    Pencil frames and rough doodles (Beyond the classroom)
    --------------------------------------------------------------- */
 
-.entries--framed {
-  max-width: 78ch;
+[data-pencil] {
+  position: relative;
 }
 
-.entries--framed .entry {
-  position: relative;
+.entry[data-pencil],
+.profile-block[data-pencil] {
   margin-top: clamp(44px, 5vw, 62px);
   padding: clamp(18px, 2.4vw, 26px) clamp(18px, 2.6vw, 26px) clamp(16px, 2.2vw, 22px);
   border-top: 0;
 }
 
-.entries--framed .entry:first-child {
+.section[data-pencil] {
+  padding: clamp(18px, 2.4vw, 26px) clamp(18px, 2.6vw, 26px) clamp(16px, 2.2vw, 22px);
+}
+
+.entries > .entry[data-pencil]:first-child {
   margin-top: 0;
 }
 
-.entries--framed .entry-head {
-  align-items: center;
+.entry-closing[data-pencil] {
+  border: 0;
+}
+
+[data-pencil] :is(.entry-head, .profile-block-head),
+[data-pencil] .section-head {
   min-height: 114px;
   padding-right: clamp(96px, 15vw, 166px);
 }
 
-.entries--framed + .page-nav {
+[data-pencil] :is(.entry-head, .profile-block-head) {
+  align-items: center;
+}
+
+.entries + .page-nav {
   margin-top: clamp(42px, 4.6vw, 58px);
 }
 
@@ -2744,7 +2756,7 @@ body.egg-open {
   stroke-dashoffset: var(--len, 0);
 }
 
-.doodle.is-drawn :is(path, line, circle, ellipse, polygon, polyline):not(.paint-line) {
+.doodle.is-drawn :is(path, line, circle, ellipse, polygon, polyline):not(.paint-line):not(.ink-line) {
   animation: doodle-draw 1s cubic-bezier(0.35, 0.7, 0.3, 1) both;
 }
 
@@ -2863,12 +2875,139 @@ body.egg-open {
   }
 }
 
+/* the other sketches: small loops, one gesture each */
+
+.blink {
+  animation: sketch-blink 2.8s steps(1, end) infinite;
+}
+
+.blink-2 {
+  animation-delay: 0.9s;
+}
+
+@keyframes sketch-blink {
+  0%, 55% { opacity: 1; }
+  57%, 92% { opacity: 0.25; }
+  94%, 100% { opacity: 1; }
+}
+
+.wiggle {
+  transform-box: view-box;
+  transform-origin: 100px 70px;
+  animation: sketch-wiggle 4.5s ease-in-out infinite;
+}
+
+@keyframes sketch-wiggle {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+.bob {
+  animation: sketch-bob 3.4s ease-in-out infinite;
+}
+
+@keyframes sketch-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.pulse {
+  transform-box: view-box;
+  transform-origin: 100px 74px;
+  animation: sketch-pulse 2.6s ease-in-out infinite;
+}
+
+.pulse-2 { animation-delay: 0.4s; }
+.pulse-3 { animation-delay: 0.8s; }
+
+@keyframes sketch-pulse {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+}
+
+.liftoff {
+  animation: sketch-lift 4.2s ease-in-out infinite;
+}
+
+@keyframes sketch-lift {
+  0%, 100% { transform: translateY(4px); }
+  50% { transform: translateY(-5px); }
+}
+
+.swing {
+  transform-box: view-box;
+  transform-origin: 100px 14px;
+  animation: sketch-swing 4.6s ease-in-out infinite;
+}
+
+@keyframes sketch-swing {
+  0%, 100% { transform: rotate(-2.4deg); }
+  50% { transform: rotate(2.4deg); }
+}
+
+.spin {
+  transform-box: view-box;
+  transform-origin: 110px 92px;
+  animation: sketch-spin 10s linear infinite;
+}
+
+@keyframes sketch-spin {
+  to { transform: rotate(360deg); }
+}
+
+.rock {
+  transform-box: view-box;
+  transform-origin: 100px 40px;
+  animation: sketch-rock 5.4s ease-in-out infinite;
+}
+
+@keyframes sketch-rock {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.needle {
+  transform-box: view-box;
+  transform-origin: 86px 64px;
+  animation: sketch-needle 3.6s ease-in-out infinite;
+}
+
+@keyframes sketch-needle {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(14deg); }
+}
+
+.press {
+  transform-box: view-box;
+  animation: sketch-press 2.2s ease-in-out infinite;
+}
+
+@keyframes sketch-press {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2.5px); }
+}
+
+.ink-line {
+  animation: ink-write 3.6s ease-in-out infinite;
+}
+
+@keyframes ink-write {
+  0% { opacity: 0; stroke-dashoffset: var(--len, 0); }
+  10% { opacity: 1; }
+  65% { opacity: 1; stroke-dashoffset: 0; }
+  88% { opacity: 1; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
 @media (max-width: 640px) {
-  .entries--framed .entry {
+  .entry[data-pencil],
+  .profile-block[data-pencil],
+  .section[data-pencil] {
     padding: 16px 14px 14px;
   }
 
-  .entries--framed .entry-head {
+  [data-pencil] :is(.entry-head, .profile-block-head),
+  [data-pencil] .section-head {
     min-height: 74px;
     padding-right: 86px;
   }
