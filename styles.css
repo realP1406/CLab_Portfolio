@@ -2656,6 +2656,273 @@ body.egg-open {
 }
 
 /* ---------------------------------------------------------------
+   Pencil frames and rough doodles (Beyond the classroom)
+   --------------------------------------------------------------- */
+
+.entries--framed {
+  max-width: 78ch;
+}
+
+.entries--framed .entry {
+  position: relative;
+  margin-top: clamp(44px, 5vw, 62px);
+  padding: clamp(18px, 2.4vw, 26px) clamp(18px, 2.6vw, 26px) clamp(16px, 2.2vw, 22px);
+  border-top: 0;
+}
+
+.entries--framed .entry:first-child {
+  margin-top: 0;
+}
+
+.entries--framed .entry-head {
+  align-items: center;
+  min-height: 114px;
+  padding-right: clamp(96px, 15vw, 166px);
+}
+
+.entries--framed + .page-nav {
+  margin-top: clamp(42px, 4.6vw, 58px);
+}
+
+.pencil-frame {
+  position: absolute;
+  left: -16px;
+  top: -16px;
+  z-index: 2;
+  width: calc(100% + 32px);
+  height: calc(100% + 32px);
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.pencil-frame.is-drawn {
+  opacity: 1;
+}
+
+.pencil-frame path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--len, none);
+  stroke-dashoffset: var(--len, 0);
+}
+
+.pencil-frame.is-drawn path {
+  animation: pencil-line 1s cubic-bezier(0.35, 0.7, 0.3, 1) both;
+}
+
+@keyframes pencil-line {
+  from { stroke-dashoffset: var(--len, 0); }
+  to { stroke-dashoffset: 0; }
+}
+
+/* the doodles in the section heads */
+
+.doodle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: block;
+  width: clamp(100px, 13vw, 152px);
+  margin: 0;
+  transform: rotate(-1.4deg);
+  pointer-events: none;
+}
+
+.doodle svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.doodle :is(path, line, circle, ellipse, polygon, polyline) {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--len, none);
+  stroke-dashoffset: var(--len, 0);
+}
+
+.doodle.is-drawn :is(path, line, circle, ellipse, polygon, polyline):not(.paint-line) {
+  animation: doodle-draw 1s cubic-bezier(0.35, 0.7, 0.3, 1) both;
+}
+
+@keyframes doodle-draw {
+  from { stroke-dashoffset: var(--len, 0); }
+  to { stroke-dashoffset: 0; }
+}
+
+/* book: a page turns over the spine */
+
+.flip-page {
+  transform-box: view-box;
+  transform-origin: 100px 78px;
+  animation: page-flip 2.8s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+}
+
+@keyframes page-flip {
+  0% {
+    opacity: 0;
+    transform: scaleX(1) translateY(0);
+  }
+  6% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 1;
+    transform: scaleX(0.05) translateY(-5px);
+  }
+  64% {
+    opacity: 1;
+    transform: scaleX(-1) translateY(0);
+  }
+  82% {
+    opacity: 0;
+    transform: scaleX(-1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1) translateY(0);
+  }
+}
+
+/* mentoring: the three dots of a reply */
+
+.dot {
+  opacity: 0;
+  animation: dot-reply 2.8s ease-in-out infinite;
+}
+
+.dot-2 {
+  animation-delay: 0.18s;
+}
+
+.dot-3 {
+  animation-delay: 0.36s;
+}
+
+@keyframes dot-reply {
+  0%, 16% { opacity: 0; }
+  26%, 74% { opacity: 1; }
+  88%, 100% { opacity: 0; }
+}
+
+/* painting: the stripe grows and the roller follows it */
+
+.paint-line {
+  animation: paint-draw 4s ease-in-out infinite;
+}
+
+@keyframes paint-draw {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: var(--len, 0);
+  }
+  6% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  90% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+.roller {
+  transform-box: view-box;
+  animation: roller-move 4s cubic-bezier(0.4, 0.1, 0.4, 0.9) infinite;
+}
+
+@keyframes roller-move {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  8% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 1;
+    transform: translateX(34px);
+  }
+  86% {
+    opacity: 0;
+    transform: translateX(34px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .entries--framed .entry {
+    padding: 16px 14px 14px;
+  }
+
+  .entries--framed .entry-head {
+    min-height: 74px;
+    padding-right: 86px;
+  }
+
+  .doodle {
+    top: 10px;
+    right: 8px;
+    width: 84px;
+  }
+}
+
+/* no drawing-in, no looping when motion is off */
+
+html.a11y-calm .pencil-frame path,
+html.a11y-calm .doodle :is(path, line, circle, ellipse, polygon, polyline) {
+  animation: none !important;
+  stroke-dasharray: none !important;
+  stroke-dashoffset: 0 !important;
+}
+
+html.a11y-calm .pencil-frame,
+html.a11y-calm .flip-page,
+html.a11y-calm .dot,
+html.a11y-calm .paint-line,
+html.a11y-calm .roller {
+  opacity: 1;
+}
+
+html.a11y-calm .roller {
+  transform: translateX(34px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pencil-frame path,
+  .doodle :is(path, line, circle, ellipse, polygon, polyline) {
+    animation: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .pencil-frame,
+  .flip-page,
+  .dot,
+  .paint-line,
+  .roller {
+    opacity: 1;
+  }
+
+  .roller {
+    transform: translateX(34px);
+  }
+}
+
+/* ---------------------------------------------------------------
    Accessibility menu
    --------------------------------------------------------------- */
 
