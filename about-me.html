@@ -53,6 +53,14 @@
       <main id="main">
         <article class="subpage profile-page" aria-labelledby="page-title">
           <header class="subpage-head">
+            <span class="mini-uno" aria-hidden="true">
+              <svg viewBox="0 0 46 32" focusable="false">
+                <rect class="uno-board" x="4" y="5" width="38" height="22" rx="2"/>
+                <path class="uno-pin" d="M4 10h-3M4 14h-3M4 18h-3M42 9h3M42 13h3M42 17h3M14 27v3M19 27v3M24 27v3M29 27v3"/>
+                <rect class="uno-part" x="19" y="13" width="10" height="8" rx="1"/>
+              </svg>
+              <span>MCU &middot; identity</span>
+            </span>
             <p class="kicker">Portfolio &middot; page 01 / 07</p>
             <h1 id="page-title">About Me</h1>
             <p class="subpage-intro">The short version of me: who I am, what I work with, and how to reach me.</p>
@@ -67,7 +75,7 @@
             <div class="profile-bio">
               <h2 class="profile-heading">Professional biography</h2>
               <p>I am an Immersive Software Engineering student at the University of Limerick with a strong interest in the intersection of software, hardware and product development. My experience spans programming, electronics, 3D modelling and prototyping, with projects ranging from Arduino-based systems to the development of a commercially available ergonomic product.</p>
-              <p>I enjoy approaching unfamiliar problems, learning across disciplines and turning ideas into practical solutions. Having explored both the technical and entrepreneurial aspects of product development, I am particularly interested in embedded systems, low-level programming and hardware&ndash;software integration. I am keen to continue expanding my technical knowledge and applying it to meaningful, real-world challenges.</p>
+              <p>I enjoy unfamiliar problems and turning ideas into practical, well-made solutions. Embedded systems, low-level programming and hardware&ndash;software integration are where I want to go deeper.</p>
 
               <p class="profile-links">
                 <a class="button" href="https://www.linkedin.com/in/param-h" target="_blank" rel="noopener">LinkedIn profile <span aria-hidden="true">&nearr;</span></a>
@@ -81,6 +89,40 @@
               <p class="kicker">What I work with</p>
               <h2 id="skills-title">Key skills</h2>
             </header>
+            <figure class="circuit" data-circuit>
+              <svg viewBox="0 0 640 300" role="img" aria-labelledby="fig-mcu-title">
+                <title id="fig-mcu-title">Four traces run from an ATmega chip to four skill groups: programming, embedded and electronics, tools and platforms, and product and prototyping.</title>
+                <path class="chip-leg" d="M56 108v-12M76 108v-12M96 108v-12M116 108v-12M56 192v12M76 192v12M96 192v12M116 192v12"/>
+                <rect class="chip" x="36" y="108" width="96" height="84" rx="5"/>
+                <circle cx="54" cy="126" r="3" fill="#bf4a32"/>
+                <text class="fig-hand" x="88" y="150" text-anchor="middle">ATmega</text>
+                <text class="fig-small" x="88" y="170" text-anchor="middle">the core</text>
+
+                <path class="trace" data-part="programming" d="M132 120 C214 120 252 42 336 42"/>
+                <path class="trace" data-part="embedded" d="M132 138 C220 138 252 110 336 110"/>
+                <path class="trace" data-part="tools" d="M132 156 C220 156 252 178 336 178"/>
+                <path class="trace" data-part="product" d="M132 174 C214 174 252 246 336 246"/>
+
+                <g class="fig-tag" data-part="programming">
+                  <rect class="tag" x="336" y="20" width="266" height="44" rx="4"/>
+                  <text x="352" y="48">Programming</text>
+                </g>
+                <g class="fig-tag" data-part="embedded">
+                  <rect class="tag" x="336" y="88" width="266" height="44" rx="4"/>
+                  <text x="352" y="116">Embedded &amp; electronics</text>
+                </g>
+                <g class="fig-tag" data-part="tools">
+                  <rect class="tag" x="336" y="156" width="266" height="44" rx="4"/>
+                  <text x="352" y="184">Tools &amp; platforms</text>
+                </g>
+                <g class="fig-tag" data-part="product">
+                  <rect class="tag" x="336" y="224" width="266" height="44" rx="4"/>
+                  <text x="352" y="252">Product &amp; prototyping</text>
+                </g>
+              </svg>
+              <figcaption class="fig-caption">fig. 02 &mdash; four capability groups, wired to the core.</figcaption>
+            </figure>
+
             <ul class="skill-list">
               <li><span class="skill-group">Programming</span>Java, Python, C, HTML/CSS</li>
               <li><span class="skill-group">Embedded &amp; electronics</span>Arduino, ESP32, FreeRTOS, sensor integration, circuit testing</li>
@@ -94,7 +136,7 @@
               <p class="kicker">What pulls me in</p>
               <h2 id="interests-title">Career interests</h2>
             </header>
-            <p>I am particularly interested in embedded systems, low-level programming and hardware&ndash;software integration. Longer term, I want to keep working across the technical and product sides of development, turning ideas into practical, well-made things.</p>
+            <p>Where I want to end up, and the work I keep choosing.</p>
             <ul class="interest-list">
               <li>Embedded systems &amp; firmware</li>
               <li>Low-level programming</li>
@@ -108,7 +150,7 @@
               <p class="kicker">The full version</p>
               <h2 id="cv-title">CV / r&eacute;sum&eacute;</h2>
             </header>
-            <p>Two pages, embedded below. Click either page to open it full size, then use the arrows or zoom.</p>
+            <p>Two pages. Open one, then zoom or use the arrows.</p>
             <div class="cv-preview">
               <figure class="photo cv-sheet photo--clip photo--tilt-l">
                 <img src="assets/photos/AM/cv-page-1.png" alt="First page of Param Hingorani's CV: profile summary, technical skills, projects and education." width="1275" height="1650" loading="lazy" decoding="async">
@@ -152,7 +194,7 @@
 
       <footer class="site-footer">
         <p class="fin">&mdash; fin &mdash;</p>
-        <p class="footer-line">Params Careers Portfolio &mdash; a working notebook in progress.</p>
+        <p class="footer-line">Params Careers Portfolio &mdash; a working notebook.</p>
         <div class="footer-row">
           <a href="index.html">&larr; Contents</a>
           <a href="#top">Top &uarr;</a>
@@ -163,6 +205,7 @@
     </div>
   </div>
   <script src="viewer.js" defer></script>
+  <script src="assets/vendor/rough.js" defer></script>
   <script src="site.js" defer></script>
   <script src="easter-eggs.js" defer></script>
 </body>

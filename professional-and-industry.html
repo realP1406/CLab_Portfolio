@@ -53,6 +53,14 @@
       <main id="main">
         <article class="subpage notes-page" aria-labelledby="page-title">
           <header class="subpage-head">
+            <span class="mini-uno" aria-hidden="true">
+              <svg viewBox="0 0 46 32" focusable="false">
+                <rect class="uno-board" x="4" y="5" width="38" height="22" rx="2"/>
+                <path class="uno-pin" d="M4 10h-3M4 14h-3M4 18h-3M42 9h3M42 13h3M42 17h3M14 27v3M19 27v3M24 27v3M29 27v3"/>
+                <rect class="uno-part" x="0" y="19" width="5" height="6" rx="1"/>
+              </svg>
+              <span>Jack &middot; industry</span>
+            </span>
             <p class="kicker">Portfolio &middot; page 04 / 07</p>
             <h1 id="page-title">Professional and Industry</h1>
             <p class="subpage-intro">Careers Connect, a first hackathon, and a talk that changed what I look for in a workplace.</p>
@@ -69,13 +77,56 @@
                 </div>
               </header>
 
-              <p>Going into Career Connect, I was primarily looking forward to experiencing a hackathon. The idea sounded both exciting and quite intimidating, particularly as I had never participated in one before. I also saw it as an opportunity to push myself socially by working with people outside my usual circle, as much of my social interaction is still with my high-school friends.</p>
+              <p>I went into Careers Connect wanting a first hackathon, and a chance to work with people outside my usual circle.</p>
 
-              <p>One of my biggest lessons came from the hackathon itself. Before participating, I expected the main challenge to be the actual development. However, I quickly realised that planning and managing scope could be just as difficult. We initially planned an AI-powered calendar integrated with WhatsApp, but as discussions progressed, the idea kept expanding. We started disagreeing on what to build, adding features and eventually abandoning our original concept in favour of a LinkedIn-style volunteering platform. Looking back, I recognised that our scope had already become excessive, but as a first-time participant, I assumed this was normal and didn't speak up. Consequently, we ended up rushing development and producing a rather janky prototype, with a largely incomplete backend and most of our work concentrated on the frontend. This gave me a practical appreciation of Gillian's earlier session on project management. In future projects, I want to communicate my concerns more freely and regularly check for scope explosion rather than allowing it to go unchecked.</p>
+              <p>Before the hackathon, I expected development to be the hard part. Planning and scope turned out to be harder. We started with an AI calendar linked to WhatsApp, kept adding features as we disagreed, and then dropped it for a LinkedIn-style volunteering platform. Our scope was already too big, but as a first-time participant I assumed that was normal and said nothing. We rushed the build and finished with an unfinished backend and most of the work in the frontend. Gillian's session on project management suddenly made practical sense. I now raise scope concerns early instead of letting them run.</p>
 
               <figure class="photo photo--panel photo--tape photo--tilt-l">
                 <img src="assets/photos/Industry/planning%20board.jpeg" alt="A whiteboard headed Question of the day, filled with columns for volunteer features, organisations, an AI calendar and a food bank, plus an Informan No-Show scoring idea." width="1280" height="960" loading="lazy" decoding="async">
                 <figcaption class="photo-caption">The board where the scope got away from us.</figcaption>
+              </figure>
+
+              <figure class="circuit" data-circuit>
+                <svg viewBox="0 0 640 300" role="img" aria-labelledby="fig-scope-title">
+                  <title id="fig-scope-title">The AI calendar grows into extra features, reaches a scope overload, then resets to VolunteerHub with a finished frontend and an unfinished backend.</title>
+
+                  <rect class="tag" x="24" y="40" width="150" height="56" rx="4"/>
+                  <text class="fig-hand" x="99" y="66" text-anchor="middle">AI calendar</text>
+                  <text class="fig-small" x="99" y="84" text-anchor="middle">WhatsApp idea</text>
+
+                  <path class="wire" d="M174 68 H206 V196 M206 52 V68"/>
+                  <path class="trace" data-part="features" d="M206 52 H250"/>
+                  <path class="trace" data-part="more" d="M206 96 H250"/>
+                  <path class="trace amber" data-part="overload" d="M206 152 H250"/>
+
+                  <g class="fig-tag reveal" data-part="features" style="--d:.1s">
+                    <rect class="tag" x="250" y="34" width="160" height="36" rx="4"/>
+                    <text x="264" y="57">Calendar features</text>
+                  </g>
+
+                  <g class="fig-tag reveal" data-part="more" style="--d:.25s">
+                    <rect class="tag" x="250" y="78" width="160" height="36" rx="4"/>
+                    <text x="264" y="101">Volunteer features</text>
+                  </g>
+
+                  <g class="fig-tag reveal" data-part="overload" style="--d:.4s">
+                    <rect class="amber-node" x="250" y="132" width="160" height="40" rx="4"/>
+                    <text class="amber-text" x="264" y="157">Scope overload</text>
+                  </g>
+
+                  <path class="trace" data-part="hub" d="M330 172 V196"/>
+                  <text class="fig-small" x="340" y="190">reset</text>
+
+                  <g class="fig-tag reveal" data-part="hub" style="--d:.55s">
+                    <rect class="tag" x="250" y="200" width="340" height="74" rx="4"/>
+                    <text class="fig-hand" x="266" y="224">VolunteerHub</text>
+                    <rect class="tag" x="266" y="234" width="112" height="26" rx="3"/>
+                    <text class="fig-small" x="276" y="252">frontend</text>
+                    <rect class="tag dashed" x="392" y="234" width="130" height="26" rx="3"/>
+                    <text class="fig-small" x="402" y="252">backend unfinished</text>
+                  </g>
+                </svg>
+                <figcaption class="fig-caption">fig. 05 &mdash; the calendar grew until scope broke, then reset to VolunteerHub.</figcaption>
               </figure>
 
               <div class="photo-cluster photo-cluster--stack">
@@ -89,14 +140,16 @@
                 </figure>
               </div>
 
-              <p>Another significant takeaway came from Nico and Seamus's talk about Tines. Hearing about their relatively small teams and the greater individual impact engineers can have made me reconsider what I value in a workplace. Previously, my idea of an ideal residency was largely centred around a recognisable company name and an attractive salary, something I could proudly tell friends and relatives about. However, their talk, alongside hearing about other students' residency experiences, made me consider factors such as company culture, autonomy and ownership of code.</p>
+              <p>Nico and Seamus's talk about Tines changed what I want from a residency. I used to rank employers by a recognisable name and a good salary. Hearing about their small teams, and how much one engineer can own, made culture, autonomy and ownership of code matter more.</p>
 
               <figure class="photo photo--panel photo--pin photo--tilt-r-2">
                 <img src="assets/photos/Industry/talk.jpeg" alt="A lecture theatre screen showing a Teams call with the Tines team, including Nico and Seamus, next to a live view of the room." width="1280" height="960" loading="lazy" decoding="async">
                 <figcaption class="photo-caption">Nico and Seamus, live from Tines.</figcaption>
               </figure>
 
-              <p>I haven't yet decided whether I would prefer a larger organisation or a smaller team, and I think that is something I want to discover through experience, particularly during R1. I am now more interested in finding a residency in a field I genuinely want to explore, potentially even at a startup working with embedded systems. I also took the opportunity to connect with Eoghan, one of the speakers, and Conor, an ISE alumnus, on LinkedIn. This was a small but meaningful step towards building my professional network and maintaining connections beyond the university.</p>
+              <p>I have not decided whether I prefer a larger organisation or a smaller team, and R1 is where I want to find out. I am now looking for a field I genuinely want to explore, possibly a startup working with embedded systems.</p>
+
+              <p>I connected with Eoghan, one of the speakers, and Conor, an ISE alumnus, on LinkedIn. I will keep asking employers about code ownership and mentorship before I accept a residency.</p>
 
               <div class="photo-cluster photo-cluster--pair">
                 <figure class="photo photo--polaroid photo--pin photo--tilt-l">
@@ -121,7 +174,7 @@
 
       <footer class="site-footer">
         <p class="fin">&mdash; fin &mdash;</p>
-        <p class="footer-line">Params Careers Portfolio &mdash; a working notebook in progress.</p>
+        <p class="footer-line">Params Careers Portfolio &mdash; a working notebook.</p>
         <div class="footer-row">
           <a href="index.html">&larr; Contents</a>
           <a href="#top">Top &uarr;</a>
@@ -132,6 +185,7 @@
     </div>
   </div>
   <script src="viewer.js" defer></script>
+  <script src="assets/vendor/rough.js" defer></script>
   <script src="site.js" defer></script>
   <script src="easter-eggs.js" defer></script>
 </body>
