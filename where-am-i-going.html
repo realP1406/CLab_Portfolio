@@ -53,10 +53,58 @@
       <main id="main">
         <article class="subpage notes-page" aria-labelledby="page-title">
           <header class="subpage-head">
+            <span class="mini-uno" aria-hidden="true">
+              <svg viewBox="0 0 46 32" focusable="false">
+                <rect class="uno-board" x="4" y="5" width="38" height="22" rx="2"/>
+                <path class="uno-pin" d="M4 10h-3M4 14h-3M4 18h-3M42 9h3M42 13h3M42 17h3M14 27v3M19 27v3M24 27v3M29 27v3"/>
+                <rect class="uno-part" x="30" y="23" width="9" height="4" rx="1"/>
+              </svg>
+              <span>ICSP &middot; next</span>
+            </span>
             <p class="kicker">Portfolio &middot; page 07 / 07</p>
             <h1 id="page-title">Where am I going</h1>
-            <p class="subpage-intro">Throughout the Careers Lab module, I have recognised that professional development extends beyond technical competence. Although programming and problem-solving remain my strongest abilities, my communication, interpersonal skills and self-management require further development. I want employers to perceive me as a reliable, technically competent and adaptable individual who demonstrates initiative and a willingness to learn.</p>
+            <p class="subpage-intro">This module showed me that technical skill alone is not enough. I want employers to see me as reliable, adaptable and willing to learn, with the communication and self-management to match my programming.</p>
           </header>
+
+          <figure class="circuit" data-circuit>
+            <svg viewBox="0 0 640 300" role="img" aria-labelledby="fig-road-title">
+              <title id="fig-road-title">A programming header feeds a roadmap with four deadlines: 125 connections and three events by 28 February, eight weeks of routine by 31 March, five points on my average by 30 May, and two embedded projects by 21 June.</title>
+              <rect class="chip" x="22" y="116" width="76" height="64" rx="4"/>
+              <path class="chip-leg" d="M40 128h-10M40 144h-10M40 160h-10M80 128h10M80 144h10M80 160h10"/>
+              <text class="fig-small" x="60" y="143" text-anchor="middle">ICSP</text>
+              <text class="fig-small" x="60" y="161" text-anchor="middle">2 &times; 3</text>
+
+              <path class="wire" d="M98 148 H140"/>
+              <path class="wire" d="M140 50 V248"/>
+
+              <path class="trace" data-part="network" d="M140 50 H252"/>
+              <path class="trace" data-part="routine" d="M140 116 H252"/>
+              <path class="trace" data-part="academics" d="M140 182 H252"/>
+              <path class="trace" data-part="embedded" d="M140 248 H252"/>
+
+              <g class="fig-tag" data-part="network">
+                <rect class="tag" x="252" y="25" width="352" height="50" rx="4"/>
+                <text x="268" y="46">125 connections, three events</text>
+                <text class="fig-small" x="268" y="63">by 28 February 2027 &middot; goal 02</text>
+              </g>
+              <g class="fig-tag" data-part="routine">
+                <rect class="tag" x="252" y="91" width="352" height="50" rx="4"/>
+                <text x="268" y="112">Eight weeks of routine</text>
+                <text class="fig-small" x="268" y="129">by 31 March 2027 &middot; goal 03</text>
+              </g>
+              <g class="fig-tag" data-part="academics">
+                <rect class="tag" x="252" y="157" width="352" height="50" rx="4"/>
+                <text x="268" y="178">Five points on my average</text>
+                <text class="fig-small" x="268" y="195">by 30 May 2027 &middot; goal 04</text>
+              </g>
+              <g class="fig-tag" data-part="embedded">
+                <rect class="tag" x="252" y="223" width="352" height="50" rx="4"/>
+                <text x="268" y="244">Two embedded projects</text>
+                <text class="fig-small" x="268" y="261">by 21 June 2027 &middot; goal 01</text>
+              </g>
+            </svg>
+            <figcaption class="fig-caption">fig. 08 &mdash; four deadlines, read from the programming header.</figcaption>
+          </figure>
 
           <div class="entries">
 
@@ -69,7 +117,7 @@
                 </div>
               </header>
 
-              <p>I aim to complete at least two independent embedded systems projects incorporating skills such as soldering, logic analysis, industry-standard microcontrollers, embedded C and real-time operating systems (RTOS). I will dedicate at least two hours weekly to practical development and document completed projects on GitHub, strengthening both my technical competence and professional portfolio.</p>
+              <p>Embedded systems is where my interest started. By 21 June 2027 I will complete two independent projects that use soldering, logic analysis, embedded C and an RTOS. I will give them two hours a week and publish each one on GitHub. I will review progress at the end of every month.</p>
             </section>
 
             <section class="entry" aria-labelledby="goal-network" data-pencil="123" data-doodle="nodes">
@@ -81,7 +129,7 @@
                 </div>
               </header>
 
-              <p>I aim to reach 125 LinkedIn connections and attend at least three professional or social networking events. This will help me develop interpersonal confidence, gain industry insights and establish meaningful professional relationships beyond my immediate academic environment.</p>
+              <p>Networking is where I am least confident. By 28 February 2027 I will reach 125 LinkedIn connections and attend three professional or social events, then note what each one taught me. This tests my interpersonal skills outside my usual circle.</p>
             </section>
 
             <section class="entry" aria-labelledby="goal-balance" data-pencil="125" data-doodle="scales">
@@ -93,7 +141,7 @@
                 </div>
               </header>
 
-              <p>Following the intensity of the International Baccalaureate, I recognise the importance of rebuilding sustainable working habits. I aim to follow a structured weekly routine for at least eight consecutive weeks, incorporating academic commitments, recreational activities and adequate rest. I will review my progress weekly to maintain consistency and prevent burnout.</p>
+              <p>After the intensity of the IB, I need habits that last. I will follow a structured weekly routine for eight consecutive weeks by 31 March 2027, with study, recreation and rest in it, and review it every Sunday.</p>
             </section>
 
             <section class="entry" aria-labelledby="goal-academic" data-pencil="127" data-doodle="chart">
@@ -105,7 +153,9 @@
                 </div>
               </header>
 
-              <p>I aim to improve my overall academic average by at least five percentage points compared with my first-semester results. To achieve this, I will complete at least five focused independent study sessions each week, revise material ahead of lectures and regularly assess my understanding through practice questions and feedback.</p>
+              <p>I want at least five percentage points more than my first-semester average by 30 May 2027. I will do five focused study sessions a week, revise before lectures and test myself with practice questions. A focused session means 50 minutes without my phone.</p>
+
+              <p>I will review all four goals on the first Sunday of each month and keep a short note of what changed.</p>
             </section>
 
             <section class="entry" aria-labelledby="entry-resources" data-pencil="129" data-doodle="bookStack">
@@ -140,6 +190,24 @@
                       <td>3, 4</td>
                       <td>Learn from her experiences of adapting to university in a different country, managing academic pressure and establishing sustainable study habits.</td>
                     </tr>
+                    <tr>
+                      <th scope="row"><a href="https://www.freertos.org/Documentation/RTOS_book.html" target="_blank" rel="noopener">FreeRTOS documentation</a></th>
+                      <td>Reference</td>
+                      <td>1</td>
+                      <td>The official guide to tasks, queues and scheduling, for the macropad firmware and my two embedded projects.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><a href="https://www.ul.ie/careers" target="_blank" rel="noopener">UL Careers Service</a></th>
+                      <td>University</td>
+                      <td>2, 3</td>
+                      <td>CV checks, interview practice and the events list I will use to reach three networking events.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><a href="https://www.ul.ie/library" target="_blank" rel="noopener">UL Library study support</a></th>
+                      <td>University</td>
+                      <td>3, 4</td>
+                      <td>Study-skills workshops and a quiet place for the five focused sessions each week.</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
@@ -158,7 +226,7 @@
 
       <footer class="site-footer">
         <p class="fin">&mdash; fin &mdash;</p>
-        <p class="footer-line">Params Careers Portfolio &mdash; a working notebook in progress.</p>
+        <p class="footer-line">Params Careers Portfolio &mdash; a working notebook.</p>
         <div class="footer-row">
           <a href="index.html">&larr; Contents</a>
           <a href="#top">Top &uarr;</a>
@@ -168,8 +236,8 @@
 
     </div>
   </div>
-  <script src="site.js" defer></script>
   <script src="assets/rough.js" defer></script>
+  <script src="site.js" defer></script>
   <script src="doodles.js" defer></script>
   <script src="easter-eggs.js" defer></script>
 </body>

@@ -125,6 +125,163 @@
     });
   });
 
+  /* ---------- circuit figures: draw in when they come into view ---------- */
+
+  root.classList.add("js-reveal");
+
+  var circuits = document.querySelectorAll("[data-circuit]");
+
+  Array.prototype.forEach.call(circuits, function (circuit) {
+    var traces = circuit.querySelectorAll(".trace");
+    for (var i = 0; i < traces.length; i++) {
+      traces[i].setAttribute("pathLength", "1");
+    }
+  });
+
+  /* ---------- rough.js: give the figures a pencil line ---------- */
+
+  if (window.rough && circuits.length) {
+    Array.prototype.forEach.call(circuits, function (circuit) {
+      var svg = circuit.querySelector("svg");
+      if (!svg) return;
+
+      var sketcher = window.rough.svg(svg);
+      var shapes = svg.querySelectorAll("rect.tag, rect.chip, rect.amber-node, circle.tag");
+
+      Array.prototype.forEach.call(shapes, function (shape, index) {
+        var options = {
+          roughness: 1.1,
+          bowing: 0.85,
+          strokeWidth: 2,
+          seed: 7 + index * 13
+        };
+        var node = null;
+
+        if (shape.tagName.toLowerCase() === "circle") {
+          var cx = parseFloat(shape.getAttribute("cx"));
+          var cy = parseFloat(shape.getAttribute("cy"));
+          var radius = parseFloat(shape.getAttribute("r"));
+          node = sketcher.circle(cx, cy, radius * 2, options);
+        } else {
+          node = sketcher.rectangle(
+            parseFloat(shape.getAttribute("x")),
+            parseFloat(shape.getAttribute("y")),
+            parseFloat(shape.getAttribute("width")),
+            parseFloat(shape.getAttribute("height")),
+            options
+          );
+        }
+
+        if (!node) return;
+
+        node.setAttribute("class", shape.getAttribute("class") + " rough-shape");
+        node.setAttribute("aria-hidden", "true");
+
+        var strokes = node.querySelectorAll("path");
+        for (var i = 0; i < strokes.length; i++) {
+          strokes[i].removeAttribute("stroke");
+          strokes[i].removeAttribute("stroke-width");
+          strokes[i].removeAttribute("fill");
+        }
+
+        shape.parentNode.replaceChild(node, shape);
+      });
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    var watch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        watch.unobserve(entry.target);
+      });
+    }, { threshold: 0.25 });
+
+    Array.prototype.forEach.call(circuits, function (circuit) {
+      watch.observe(circuit);
+    });
+  } else {
+    Array.prototype.forEach.call(circuits, function (circuit) {
+      circuit.classList.add("is-visible");
+    });
+  }
+
+  /* hover or focus a tag to light its own trace */
+  Array.prototype.forEach.call(document.querySelectorAll(".circuit .fig-tag[data-part]"), function (tag) {
+    if (!tag.hasAttribute("tabindex")) tag.setAttribute("tabindex", "0");
+
+    function lightPart(on) {
+      var key = tag.getAttribute("data-part");
+      var circuit = tag.closest ? tag.closest("[data-circuit]") : null;
+      if (!key || !circuit) return;
+      var marks = circuit.querySelectorAll('[data-part="' + key + '"]');
+      for (var i = 0; i < marks.length; i++) {
+        marks[i].classList.toggle("is-active", on);
+      }
+    }
+
+    tag.addEventListener("mouseenter", function () { lightPart(true); });
+    tag.addEventListener("mouseleave", function () { lightPart(false); });
+    tag.addEventListener("focus", function () { lightPart(true); });
+    tag.addEventListener("blur", function () { lightPart(false); });
+  });
+
+  /* ---------- the board wakes up once per visit ---------- */
+
+  var board = document.querySelector(".sketch-card");
+
+  if (board) {
+    var booted = true;
+    try {
+      booted = window.sessionStorage.getItem("params-boot") === "1";
+    } catch (error) {
+      /* storage blocked: skip the boot */
+    }
+
+    if (!booted && !motionOff()) {
+      var labels = board.querySelectorAll(".callout[data-leader]");
+
+      Array.prototype.forEach.call(labels, function (link, index) {
+        var key = link.getAttribute("data-leader");
+        var delay = 120 + index * 110;
+        var marks = board.querySelectorAll('[data-leader="' + key + '"]');
+        Array.prototype.forEach.call(marks, function (mark) {
+          mark.style.setProperty("--boot-delay", delay + "ms");
+        });
+      });
+
+      board.classList.add("boot-run");
+      window.setTimeout(function () {
+        board.classList.remove("boot-run");
+      }, 2200);
+
+      try {
+        window.sessionStorage.setItem("params-boot", "1");
+      } catch (error) {
+        /* no session store: it just boots again next time */
+      }
+    }
+  }
+
+  /* ---------- mark the pages already opened in this session ---------- */
+
+  try {
+    var pageName = window.location.pathname.split("/").pop() || "index.html";
+    var visited = JSON.parse(window.sessionStorage.getItem("params-visited") || "[]");
+    if (!Array.isArray(visited)) visited = [];
+    if (pageName !== "index.html" && visited.indexOf(pageName) === -1) visited.push(pageName);
+    window.sessionStorage.setItem("params-visited", JSON.stringify(visited));
+
+    var keyLinks = document.querySelectorAll(".sketch-key a");
+    for (var k = 0; k < keyLinks.length; k++) {
+      if (visited.indexOf(keyLinks[k].getAttribute("href")) === -1) continue;
+      keyLinks[k].parentNode.classList.add("is-visited");
+    }
+  } catch (error) {
+    /* no session store: no ticks */
+  }
+
   /* ---------- the 3D page turn ---------- */
 
   var calm = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;

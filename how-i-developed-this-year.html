@@ -53,6 +53,14 @@
       <main id="main">
         <article class="subpage notes-page" aria-labelledby="page-title">
           <header class="subpage-head">
+            <span class="mini-uno" aria-hidden="true">
+              <svg viewBox="0 0 46 32" focusable="false">
+                <rect class="uno-board" x="4" y="5" width="38" height="22" rx="2"/>
+                <path class="uno-pin" d="M4 10h-3M4 14h-3M4 18h-3M42 9h3M42 13h3M42 17h3M14 27v3M19 27v3M24 27v3M29 27v3"/>
+                <rect class="uno-part" x="14" y="18" width="7" height="5" rx="1"/>
+              </svg>
+              <span>Crystal &middot; timing</span>
+            </span>
             <p class="kicker">Portfolio &middot; page 06 / 07</p>
             <h1 id="page-title">How I developed this year</h1>
             <p class="subpage-intro">2026 didn't start with much technical work, yet even the non-engineering parts ended up shaping how I approach software.</p>
@@ -68,7 +76,7 @@
                 </div>
               </header>
 
-              <p>Wrapping up my IAs, EE, and exams taught me habits that carried over surprisingly well to coding. My Chemistry IA took five tries to get reliable data, so instead of guessing, I isolated one variable at a time: the spectrophotometer, UV chamber, then dye. When our data logger broke for my EE, I used my phone camera instead. Both taught me to trust evidence and stay resourceful, which I now use when debugging. Going forward, I want to keep that discipline on bigger, messier codebases.</p>
+              <p>Wrapping up my IAs, EE and exams taught me habits that carried over to coding. My Chemistry IA took five tries to get reliable data, so instead of guessing I isolated one variable at a time: the spectrophotometer, UV chamber, then dye. When our data logger broke for my EE, I used my phone camera instead. Both taught me to trust evidence and stay resourceful, which I now use when debugging, and I want to keep that discipline on bigger codebases.</p>
 
               <figure class="photo photo--panel photo--tape photo--tilt-r">
                 <img src="assets/photos/HIDTY/Chem_IA-1.jpeg" alt="A laboratory bench with glass beakers of orange dye, a spectrophotometer and a laptop showing a full visible-light spectrum." width="1600" height="900" loading="lazy" decoding="async">
@@ -80,7 +88,7 @@
                 <figcaption class="photo-caption">The UV chamber, trial five.</figcaption>
               </figure>
 
-              <p>The three long pieces of work are below. Each one is a single cover to keep the page readable &mdash; open it, then click the page again to zoom in and read the whole document.</p>
+              <p>Three long pieces of work are below. Open a cover, then click again to zoom.</p>
 
               <div class="doc-shelf">
                 <figure class="photo photo--doc photo--tape photo--tilt-l">
@@ -126,7 +134,7 @@
                 </div>
               </header>
 
-              <p>Relocating meant sorting out visas, IRP registration, and unfamiliar Irish tax rules like deemed disposal. It forced me to research confusing requirements solo and break big tasks into manageable steps. That's already helped with unfamiliar technical specs, and I want to keep getting faster at picking up new tools and docs.</p>
+              <p>Relocating meant visas, IRP registration and unfamiliar tax rules. Researching it on my own taught me to break confusing requirements into steps, a habit that carries over to technical specs and documentation.</p>
 
               <figure class="photo photo--message photo--tape photo--tilt-r">
                 <img src="assets/photos/HIDTY/IRP.jpeg" alt="A passport page showing an Irish immigration stamp and a stamp 2 study visa permission." width="1131" height="1600" loading="lazy" decoding="async">
@@ -142,7 +150,7 @@
                 </div>
               </header>
 
-              <p>Technical growth properly kicked off at UL. Building a website for class introduced me to Git and DevOps, where I wrote a rollback script that cut recovery time to under 30 seconds. Before this, I mostly built things for myself where breaking stuff didn't matter. Building for others showed me that observability, recovery, and minimising downtime matter as much as getting code to run. Next, I'd like to get hands-on with deployment pipelines and monitoring.</p>
+              <p>Technical growth started at UL. Building a class website introduced me to Git and DevOps, where my rollback script cut recovery time to under 30 seconds. Building for others showed me that observability, recovery and downtime matter as much as code that runs. Next I want hands-on work with deployment pipelines and monitoring.</p>
 
               <p class="entry-link">The site: <a class="text-link" href="https://github.com/realP1406/cs4421-astro-blog" target="_blank" rel="noopener">github.com/realP1406/cs4421-astro-blog &nearr;</a></p>
             </section>
@@ -155,7 +163,7 @@
                 </div>
               </header>
 
-              <p>My first proper group project, a hardware inspector, changed how I think about working solo. Teammates regularly caught bugs before I even committed them, proving how useful it is to have people challenge your assumptions. I now ask for feedback earlier, and I want to build stronger code-review habits before my residencies.</p>
+              <p>My first proper group project, a hardware inspector, changed how I think about working solo. Teammates caught bugs before I committed them, which showed me the value of people who challenge your assumptions. I now ask for feedback earlier, and want stronger code-review habits before my residencies.</p>
 
               <p class="entry-link">The project: <a class="text-link" href="https://github.com/Claitonbatistibueno/cs4421-computer-organization" target="_blank" rel="noopener">github.com/Claitonbatistibueno/cs4421-computer-organization &nearr;</a></p>
             </section>
@@ -168,7 +176,33 @@
                 </div>
               </header>
 
-              <p>On the side, I've been building an ESP32-S3 macropad (three buttons, a rotary encoder, and an OLED screen) with a build-fast, test-and-break mindset. Splitting the FreeRTOS firmware into separate tasks linked by a queue gave me real concurrency experience without over-polishing too early. From here, I plan to dig into synchronisation, real-time scheduling, and MQTT.</p>
+              <p>On the side, I've been building an ESP32-S3 macropad (three buttons, a rotary encoder and an OLED screen) with a build-fast, test-and-break mindset. Splitting the FreeRTOS firmware into separate tasks linked by a queue gave me real concurrency experience without over-polishing early. Next come synchronisation, real-time scheduling and MQTT.</p>
+
+              <figure class="circuit" data-circuit>
+                <svg viewBox="0 0 640 168" role="img" aria-labelledby="fig-queue-title">
+                  <title id="fig-queue-title">Firmware sketch: an input task sends events through a queue to an output task.</title>
+                  <rect class="chip" x="34" y="46" width="150" height="72" rx="5"/>
+                  <text class="fig-hand" x="109" y="76" text-anchor="middle">input task</text>
+                  <text class="fig-small" x="109" y="97" text-anchor="middle">buttons, encoder</text>
+
+                  <path class="trace" data-part="queue" d="M184 82 H254"/>
+                  <path class="flow" d="M184 82 H254"/>
+
+                  <g class="fig-tag reveal" data-part="queue" style="--d:.2s">
+                    <rect class="tag" x="254" y="56" width="128" height="52" rx="4"/>
+                    <text x="318" y="78" text-anchor="middle">queue</text>
+                    <text class="fig-small" x="318" y="96" text-anchor="middle">one event at a time</text>
+                  </g>
+
+                  <path class="trace" data-part="out" d="M382 82 H452"/>
+                  <path class="flow" d="M382 82 H452"/>
+
+                  <rect class="chip" x="452" y="46" width="152" height="72" rx="5"/>
+                  <text class="fig-hand" x="528" y="76" text-anchor="middle">output task</text>
+                  <text class="fig-small" x="528" y="97" text-anchor="middle">OLED, key sends</text>
+                </svg>
+                <figcaption class="fig-caption">fig. 07 &mdash; the firmware structure: input task, queue, output task.</figcaption>
+              </figure>
 
               <figure class="photo photo--panel photo--tape photo--tilt-l">
                 <img src="assets/photos/HIDTY/Mpad.jpeg" alt="An ESP32-S3 dev board wired to a rotary encoder, three push buttons and an OLED screen on perfboard." width="1200" height="1600" loading="lazy" decoding="async">
@@ -186,7 +220,7 @@
 
       <footer class="site-footer">
         <p class="fin">&mdash; fin &mdash;</p>
-        <p class="footer-line">Params Careers Portfolio &mdash; a working notebook in progress.</p>
+        <p class="footer-line">Params Careers Portfolio &mdash; a working notebook.</p>
         <div class="footer-row">
           <a href="index.html">&larr; Contents</a>
           <a href="#top">Top &uarr;</a>
@@ -197,8 +231,8 @@
     </div>
   </div>
   <script src="viewer.js" defer></script>
-  <script src="site.js" defer></script>
   <script src="assets/rough.js" defer></script>
+  <script src="site.js" defer></script>
   <script src="doodles.js" defer></script>
   <script src="easter-eggs.js" defer></script>
 </body>

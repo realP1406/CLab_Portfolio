@@ -53,9 +53,17 @@
       <main id="main">
         <article class="subpage notes-page" aria-labelledby="page-title">
           <header class="subpage-head">
+            <span class="mini-uno" aria-hidden="true">
+              <svg viewBox="0 0 46 32" focusable="false">
+                <rect class="uno-board" x="4" y="5" width="38" height="22" rx="2"/>
+                <path class="uno-pin" d="M4 10h-3M4 14h-3M4 18h-3M42 9h3M42 13h3M42 17h3M14 27v3M19 27v3M24 27v3M29 27v3"/>
+                <rect class="uno-part" x="0" y="11" width="5" height="9" rx="1"/>
+              </svg>
+              <span>USB &middot; inputs</span>
+            </span>
             <p class="kicker">Portfolio &middot; page 02 / 07</p>
             <h1 id="page-title">Learn More</h1>
-            <p class="subpage-intro">A closer look at three things I keep coming back to: taking initiative, helping others and staying curious.</p>
+            <p class="subpage-intro">Three things I keep coming back to: initiative, helping others and staying curious.</p>
           </header>
 
           <div class="entries">
@@ -67,13 +75,13 @@
                 </div>
               </header>
 
-              <p>I displayed proactiveness during my first internship at Astra Autolites. One of the first things my supervisor asked me was, &ldquo;Are you actually going to show up?&rdquo; This was largely because internships in India are often treated as CV fillers, existing primarily on paper to fulfil university requirements. Previous interns had mostly just shown up to get their Letters of Recommendation signed, and since my academic background wasn't directly related to the work, he wasn't quite sure what to do with me. Eventually, he assigned me to the QA department, where I tested bulbs for parameters such as voltage draw, filament alignment and current consumption.</p>
+              <p>My first internship at Astra Autolites began with a fair question: &ldquo;Are you actually going to show up?&rdquo; Internships there often exist on paper, and my supervisor was unsure what to do with me because my studies were not directly related to the work. He put me in QA, testing bulbs for voltage draw, filament alignment and current consumption.</p>
 
               <figure class="photo photo--panel photo--clip photo--tilt-r-2">
                 <img src="assets/photos/LM/Astra-1.jpeg" alt="Param holding a bulb at a QA workbench with a power supply, laptop and photometry chart." width="1600" height="900" loading="lazy" decoding="async">
                 <figcaption class="photo-caption">At the QA bench during my internship.</figcaption>
               </figure>
-              <p>Although my role was initially limited to testing bulbs, I quickly noticed that much of the process was repetitive and relatively straightforward to automate using basic electronics and a computer. Rather than simply carrying out my assigned tasks, I prepared a project brief and pitched the idea to my supervisor. I went from planning to delivering the entire project in just three days, which particularly impressed him.</p>
+              <p>The testing was repetitive, so I prepared a project brief to automate it and pitched the idea to my supervisor. I went from planning to delivery in three days.</p>
 
               <div class="photo-cluster photo-cluster--pair">
                 <figure class="photo photo--tape photo--tilt-l">
@@ -85,7 +93,32 @@
                   <figcaption class="photo-caption">The Arduino and breadboard setup for the bulb tester.</figcaption>
                 </figure>
               </div>
-              <p>I consider one of my strengths to be my ability to work quickly and adapt as situations develop. I'm generally comfortable figuring things out on the spot rather than needing everything planned in advance. I also tend to do well in unfamiliar situations, partly because I've explored such a broad range of subjects that I can often draw on knowledge from seemingly unrelated fields when approaching a new problem.</p>
+              <figure class="circuit" data-circuit>
+                <svg viewBox="0 0 640 200" role="img" aria-labelledby="fig-qa-title">
+                  <title id="fig-qa-title">A controller sends a signal to a bulb under test, and the result appears on a results display.</title>
+                  <g class="fig-tag reveal" data-part="controller">
+                    <rect class="tag" x="24" y="64" width="132" height="72" rx="5"/>
+                    <text class="fig-hand" x="90" y="98" text-anchor="middle">Controller</text>
+                    <text class="fig-small" x="90" y="118" text-anchor="middle">Arduino rig</text>
+                  </g>
+                  <path class="trace" data-part="controller" d="M156 100 H262"/>
+                  <path class="flow" d="M156 100 H262"/>
+                  <g class="fig-tag reveal" data-part="bulb" style="--d:.2s">
+                    <circle class="tag" cx="300" cy="100" r="38"/>
+                    <text class="fig-hand" x="300" y="96" text-anchor="middle">Bulb</text>
+                    <text class="fig-small" x="300" y="115" text-anchor="middle">under test</text>
+                  </g>
+                  <path class="trace" data-part="bulb" d="M338 100 H424"/>
+                  <path class="flow" d="M338 100 H424"/>
+                  <g class="fig-tag reveal" data-part="results" style="--d:.4s">
+                    <rect class="tag" x="424" y="64" width="192" height="72" rx="5"/>
+                    <text class="fig-hand" x="520" y="98" text-anchor="middle">Results</text>
+                    <text class="fig-small amber-text" x="520" y="118" text-anchor="middle">test complete</text>
+                  </g>
+                </svg>
+                <figcaption class="fig-caption">fig. 03 &mdash; an illustrative test loop: controller, bulb under test, results. Not a recorded measurement.</figcaption>
+              </figure>
+              <p>Initiative works best when it answers a real problem. That is how I want to work in future teams: notice the friction, suggest a fix, deliver it.</p>
             </section>
 
             <section class="entry" aria-labelledby="entry-empathy" data-pencil="83" data-doodle="hands">
@@ -96,15 +129,14 @@
                 </div>
               </header>
 
-              <p>Throughout school, I participated in and led several peer-mentoring initiatives, including SSA (Symbiosis Shiksha Abhiyan), SEN (Special Educational Needs) and the PYP Reading Programme, which I co-led.</p>
-              <p>Through SSA, I helped children from economically disadvantaged backgrounds who had gained admission to my school through the government's Right to Education (RTE) scheme catch up academically across various subjects. With SEN, I worked with children with additional educational needs, helping them with mathematics and science. As part of the PYP Reading Programme, I helped organise initiatives to develop younger students' reading skills and confidence.</p>
+              <p>At school I helped run three peer-mentoring programmes: SSA, SEN and the PYP Reading Programme, which I co-led. SSA supported children who joined through the Right to Education scheme, SEN meant maths and science for children with additional needs, and the reading programme was about confidence as much as skill. Each group needed different support, so I learned to adapt the help rather than repeat one method.</p>
 
               <figure class="photo photo--panel photo--tape photo--tilt-l-2">
                 <img src="assets/photos/LM/Mentoring.jpeg" alt="A collage of classroom mentoring sessions with children working at desks and on the floor." width="1600" height="1280" loading="lazy" decoding="async">
                 <figcaption class="photo-caption">Classroom sessions with the students I mentored.</figcaption>
               </figure>
-              <p>This willingness to help others has continued into university. When Rishvant arrived four weeks late due to visa complications, I helped him catch up with missed coursework and settle in, including withdrawing cash for him when he lost his debit card.</p>
-              <p>One area I recognise I need to improve is how approachable I appear in informal social settings. I can sometimes come across as reserved or distant due to social anxiety. Something as simple as unexpectedly running into someone and being greeted while walking past can sometimes make me freeze up. I think this is partly because I spent twelve years at school within a very tight-knit friend group and rarely had to interact with unfamiliar people. The pandemic probably contributed to this as well. Although I'm happy to help others when asked, I want to become better at showing this willingness and making myself more approachable.</p>
+              <p>That carried into university, where I helped Rishvant catch up on four weeks of coursework after visa delays.</p>
+              <p>I am still working on appearing more approachable, since I can seem reserved in informal settings. Starting conversations first is my next step.</p>
             </section>
 
             <section class="entry" aria-labelledby="entry-curiosity" data-pencil="85" data-doodle="bulb">
@@ -115,7 +147,7 @@
                 </div>
               </header>
 
-              <p>I've always been curious about different things and never really stuck to one interest. This has taken me into coding and electronics, product design, video editing and even entrepreneurship. I enjoy learning new skills and experimenting with ideas to see where they lead. One outcome was a product I developed for which I hold a design patent in India. Since I was under eighteen at the time, the application was filed through my grandmother.</p>
+              <p>I have never stuck to one interest: coding, electronics, product design and video editing. One result was an ergonomic product I hold a design patent in India for; iterating it through 3D-printed prototypes taught me more than the idea.</p>
 
               <div class="photo-cluster photo-cluster--pair">
                 <figure class="photo photo--tape photo--tilt-r">
@@ -127,13 +159,13 @@
                   <figcaption class="photo-caption">My uncle trying one of the prototypes at my desk.</figcaption>
                 </figure>
               </div>
-              <p>I try to carry this attitude into university by exploring topics beyond what is covered in lectures. Currently, I'm experimenting with FreeRTOS as part of a personal ESP32 macropad project. I enjoy these side projects because they give me an excuse to learn something new, experiment and occasionally get things wrong along the way.</p>
+              <p>I keep that habit at university, where I am experimenting with FreeRTOS on a personal ESP32 macropad project, with room to learn and get things wrong.</p>
 
               <figure class="photo photo-float photo--pin photo--tilt-r-2">
                 <img src="assets/photos/LM/ESP-FREERTOS.jpeg" alt="A breadboard with an ESP32, OLED display, joystick and buttons wired together." width="960" height="1280" loading="lazy" decoding="async">
                 <figcaption class="photo-caption">The ESP32 macropad on a breadboard.</figcaption>
               </figure>
-              <p>Outside academics, I enjoy exploring new places and going on treks, including through my IAYP activities in Coorg. Travelling to different countries has exposed me to different cultures and perspectives, helped me become more adaptable and given me the confidence to step outside my comfort zone. I think these experiences played a significant role in my decision to take the leap and pursue my undergraduate degree in Ireland.</p>
+              <p>Travel and treks, including my IAYP activities in Coorg, gave me the confidence to adapt abroad and helped me decide to study in Ireland.</p>
 
               <div class="photo-cluster photo-cluster--pair">
                 <figure class="photo photo--clip photo--tilt-l">
@@ -150,8 +182,7 @@
                 <img src="assets/photos/LM/Travel.jpeg" alt="A collage of travel photos from different countries." width="1600" height="1280" loading="lazy" decoding="async">
                 <figcaption class="photo-caption">A few of the places I've visited.</figcaption>
               </figure>
-              <p>Looking towards my professional future, I want to use my time at university to explore different areas of software engineering before settling on a specialisation. However, I suspect embedded systems will be where I eventually find myself. My interest in technology started with Arduino projects, and despite exploring software development and other areas since then, I keep finding myself returning to electronics and hardware-related projects. I'd like to explore this intersection further while continuing to develop my technical abilities.</p>
-              <p>I'm also conscious that I'm still recovering from the burnout I experienced following the IB Diploma Programme and my board examinations. I'm gradually working towards finding a healthier balance and rebuilding the enthusiasm I have for learning and working on personal projects.</p>
+
             </section>
           </div>
 
@@ -164,7 +195,7 @@
 
       <footer class="site-footer">
         <p class="fin">&mdash; fin &mdash;</p>
-        <p class="footer-line">Params Careers Portfolio &mdash; a working notebook in progress.</p>
+        <p class="footer-line">Params Careers Portfolio &mdash; a working notebook.</p>
         <div class="footer-row">
           <a href="index.html">&larr; Contents</a>
           <a href="#top">Top &uarr;</a>
@@ -175,8 +206,8 @@
     </div>
   </div>
   <script src="viewer.js" defer></script>
-  <script src="site.js" defer></script>
   <script src="assets/rough.js" defer></script>
+  <script src="site.js" defer></script>
   <script src="doodles.js" defer></script>
   <script src="easter-eggs.js" defer></script>
 </body>

@@ -3261,3 +3261,423 @@ html.a11y-calm .egg-fall {
     display: none;
   }
 }
+
+/* ---------------------------------------------------------------
+   Circuit figures: one small diagram per page
+   --------------------------------------------------------------- */
+
+.circuit {
+  position: relative;
+  margin: clamp(26px, 3.4vw, 38px) 0 clamp(28px, 3.6vw, 40px);
+  padding: clamp(12px, 2vw, 22px) clamp(12px, 2.4vw, 26px) clamp(10px, 1.6vw, 16px);
+  background: rgba(255, 254, 249, 0.92);
+  border: 1.5px solid rgba(57, 54, 47, 0.45);
+  border-radius: 4px 8px 5px 7px / 7px 4px 8px 5px;
+  box-shadow: 4px 6px 0 rgba(57, 54, 47, 0.05);
+  transform: rotate(-0.2deg);
+}
+
+.circuit svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.circuit .chip,
+.circuit .tag {
+  fill: #fffdf6;
+  stroke: #4a463d;
+  stroke-width: 2;
+}
+
+.circuit .chip {
+  stroke-width: 2.4;
+}
+
+.circuit .tag {
+  stroke-width: 1.6;
+  transition: stroke 0.18s ease, fill 0.18s ease;
+}
+
+.circuit .chip-leg,
+.circuit .wire,
+.circuit .trace {
+  fill: none;
+  stroke: #4a463d;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circuit .trace {
+  transition: stroke-dashoffset 0.65s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.circuit .trace.is-active {
+  stroke: #bf4a32;
+  stroke-width: 2.8;
+}
+
+.js-reveal .circuit .trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.js-reveal .circuit.is-visible .trace {
+  stroke-dashoffset: 0;
+}
+
+.js-reveal .circuit .reveal {
+  opacity: 0;
+}
+
+.js-reveal .circuit.is-visible .reveal {
+  opacity: 1;
+}
+
+.circuit .reveal {
+  transition: opacity 0.45s ease var(--d, 0s), transform 0.45s ease var(--d, 0s);
+}
+
+.circuit .flow {
+  fill: none;
+  stroke: #bf4a32;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 9;
+  opacity: 0;
+}
+
+.circuit.is-visible .flow {
+  opacity: 0.85;
+  animation: fig-flow 1.6s linear infinite;
+}
+
+@keyframes fig-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+.circuit text {
+  font-family: var(--hand);
+  font-size: 15px;
+  fill: var(--ink);
+}
+
+.circuit .fig-hand {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.circuit .fig-small {
+  font-size: 12px;
+  fill: var(--ink-soft);
+}
+
+.circuit .fig-tag {
+  outline: none;
+}
+
+.circuit .fig-tag.is-active .tag,
+.circuit .fig-tag:focus-visible .tag {
+  stroke: #bf4a32;
+  fill: #fdf6ea;
+}
+
+.circuit .fig-tag.is-active text,
+.circuit .fig-tag:focus-visible text {
+  fill: #9d3a28;
+}
+
+/* rough.js replaces the straight boxes with sketch strokes */
+.circuit .rough-shape path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.circuit .dashed {
+  stroke-dasharray: 5 5;
+}
+
+.circuit .amber {
+  stroke: #c08a2e;
+  fill: none;
+}
+
+.circuit .amber-node {
+  fill: #fdf1d4;
+  stroke: #c08a2e;
+}
+
+.circuit .amber-text {
+  fill: #8a5f13;
+}
+
+@media (max-width: 620px) {
+  .circuit {
+    overflow-x: auto;
+  }
+
+  .circuit svg {
+    min-width: 470px;
+  }
+}
+
+.fig-caption {
+  margin: 10px 4px 2px;
+  color: var(--ink-soft);
+  font-family: var(--display);
+  font-size: 1.06rem;
+  line-height: 1.2;
+}
+
+/* ---------------------------------------------------------------
+   The board wakes up: traces, then labels, then the LED
+   --------------------------------------------------------------- */
+
+.sketch-card.boot-run .leader,
+.sketch-card.boot-run .leader-dot,
+.sketch-card.boot-run .callout {
+  opacity: 0;
+  animation: boot-in 0.42s ease forwards;
+  animation-delay: var(--boot-delay, 0ms);
+}
+
+.sketch-card.boot-run .leader {
+  animation-name: boot-trace;
+}
+
+.sketch-card.boot-run .leader-dot {
+  animation-name: boot-dot;
+}
+
+.sketch-card.boot-run .sketch-led {
+  animation: boot-light 0.5s ease 900ms both, led-blink 3.2s steps(1, end) 1.45s infinite;
+}
+
+@keyframes boot-in {
+  to { opacity: 1; }
+}
+
+@keyframes boot-trace {
+  from { opacity: 0; }
+  to { opacity: 0.7; }
+}
+
+@keyframes boot-dot {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 0.88; transform: none; }
+}
+
+@keyframes boot-light {
+  from { opacity: 0.15; }
+  to { opacity: 1; }
+}
+
+/* a lit label gets an underline as well as the trace */
+.callout.is-lit {
+  color: var(--red);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+/* a visited page gets a tick in the contents list */
+.sketch-key li.is-visited a::after {
+  content: " \2713";
+  color: var(--red);
+  font-family: var(--hand);
+  font-size: 0.8em;
+}
+
+/* ---------------------------------------------------------------
+   Margin mini-Uno: the page's part, outlined
+   --------------------------------------------------------------- */
+
+.mini-uno {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 8px;
+  color: var(--ink-soft);
+  font-family: var(--hand);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.mini-uno svg {
+  flex: none;
+  width: 48px;
+  height: 33px;
+  overflow: visible;
+}
+
+.mini-uno .uno-board {
+  fill: #fffdf6;
+  stroke: var(--graphite);
+  stroke-width: 1.7;
+}
+
+.mini-uno .uno-pin {
+  fill: none;
+  stroke: var(--graphite);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+.mini-uno .uno-part {
+  fill: rgba(174, 70, 59, 0.82);
+  stroke: #8f2f24;
+  stroke-width: 0.8;
+}
+
+/* ---------------------------------------------------------------
+   Print: a clean paper archive, no controls, everything shown
+   --------------------------------------------------------------- */
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  body {
+    padding: 0;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.55;
+  }
+
+  body::before,
+  body::after,
+  .a11y-trigger,
+  .a11y-panel,
+  .skip-link,
+  .egg-seed,
+  .egg-overlay,
+  .egg-hint,
+  .photo-viewer,
+  .page-nav,
+  .coffee-stain,
+  .coffee-ring {
+    display: none !important;
+  }
+
+  .page {
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    background: #fff;
+    box-shadow: none;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .page::before,
+  .page::after {
+    display: none;
+  }
+
+  .page-inner {
+    padding: 0 10mm;
+  }
+
+  .site-header {
+    padding-top: 0;
+  }
+
+  .site-footer {
+    margin-top: 18pt;
+  }
+
+  .circuit {
+    box-shadow: none;
+    transform: none;
+    break-inside: avoid;
+  }
+
+  .circuit .trace,
+  .leader {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+
+  .circuit .reveal,
+  .circuit .flow,
+  .sketch-card.boot-run .callout,
+  .sketch-card.boot-run .leader,
+  .sketch-card.boot-run .leader-dot {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .subpage-head,
+  .entry-head {
+    break-after: avoid;
+  }
+
+  .entry,
+  .circuit,
+  .photo,
+  .photo-cluster,
+  .doc-shelf,
+  figure {
+    break-inside: avoid;
+  }
+
+  a {
+    color: #000;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circuit .flow {
+    animation: none;
+  }
+
+  .js-reveal .circuit .trace {
+    stroke-dashoffset: 0;
+  }
+
+  .js-reveal .circuit .reveal {
+    opacity: 1;
+  }
+}
+
+html.a11y-calm .circuit .flow {
+  animation: none;
+}
+
+html.a11y-calm .js-reveal .circuit .trace {
+  stroke-dashoffset: 0;
+}
+
+html.a11y-calm .js-reveal .circuit .reveal {
+  opacity: 1;
+}
+
+html.a11y-calm .sketch-card.boot-run .callout,
+html.a11y-calm .sketch-card.boot-run .leader-dot {
+  opacity: 1;
+  animation: none !important;
+}
+
+html.a11y-calm .sketch-card.boot-run .leader {
+  opacity: 0.7;
+  animation: none !important;
+}
