@@ -258,21 +258,28 @@
       p(rc, g, "M100 58C106 60 106 64 100 66", { seed: 29, strokeWidth: 1.3 });
     },
 
-    /* a spaghetti-and-marshmallow tower */
+    /* a spaghetti-and-marshmallow tower: the top two floors fall
+       and are stacked again, the way the exercise went */
     tower: function (rc, ink) {
-      var g = group(ink, "wiggle");
-      ln(rc, g, 56, 108, 96, 26, { seed: 3, strokeWidth: 2.4 });
-      ln(rc, g, 144, 108, 104, 26, { seed: 5, strokeWidth: 2.4 });
-      ln(rc, g, 56, 108, 144, 108, { seed: 7, strokeWidth: 2.2 });
-      ln(rc, g, 70, 78, 130, 78, { seed: 9, strokeWidth: 1.8 });
-      ln(rc, g, 80, 56, 120, 56, { seed: 11, strokeWidth: 1.8 });
-      ln(rc, g, 96, 26, 104, 26, { seed: 13, strokeWidth: 1.6 });
-      dot(g, 96, 26, 5);
-      dot(g, 104, 26, 5);
-      dot(g, 70, 78, 4);
-      dot(g, 130, 78, 4);
-      dot(g, 56, 108, 4.5);
-      dot(g, 144, 108, 4.5);
+      var frame = group(ink, "wiggle");
+      var base = group(frame, "tower-base");
+      var mid = group(frame, "tower-mid");
+      var top = group(frame, "tower-top");
+
+      ln(rc, base, 56, 108, 96, 26, { seed: 3, strokeWidth: 2.4 });
+      ln(rc, base, 144, 108, 104, 26, { seed: 5, strokeWidth: 2.4 });
+      ln(rc, base, 56, 108, 144, 108, { seed: 7, strokeWidth: 2.2 });
+      ln(rc, base, 96, 26, 104, 26, { seed: 13, strokeWidth: 1.6 });
+      dot(base, 96, 26, 5);
+      dot(base, 104, 26, 5);
+      dot(base, 56, 108, 4.5);
+      dot(base, 144, 108, 4.5);
+
+      ln(rc, mid, 70, 78, 130, 78, { seed: 9, strokeWidth: 1.8 });
+      dot(mid, 70, 78, 4);
+      dot(mid, 130, 78, 4);
+
+      ln(rc, top, 80, 56, 120, 56, { seed: 11, strokeWidth: 1.8 });
     },
 
     /* a small robot with blinking eyes */

@@ -13,7 +13,7 @@
   /* ---------- accessibility menu ---------- */
 
   var KEY = "params-a11y";
-  var OPTIONS = ["large-text", "contrast", "calm", "underline"];
+  var OPTIONS = ["large-text", "contrast", "calm", "underline", "dyslexic"];
   var state = {};
 
   try {
@@ -322,4 +322,35 @@
   window.addEventListener("pageshow", function () {
     root.classList.remove("is-turning");
   });
+
+  /* ---------- short clips follow the motion setting ---------- */
+
+  var clips = document.querySelectorAll("video[autoplay]");
+
+  function syncClips() {
+    Array.prototype.forEach.call(clips, function (clip) {
+      if (motionOff()) {
+        clip.pause();
+      } else if (clip.paused) {
+        var played = clip.play();
+        if (played && played.catch) played.catch(function () {});
+      }
+    });
+  }
+
+  if (clips.length) {
+    syncClips();
+    /* first attempt can land before the file is ready */
+    window.addEventListener("load", syncClips);
+    Array.prototype.forEach.call(clips, function (clip) {
+      clip.addEventListener("loadeddata", syncClips);
+    });
+    if (typeof window.MutationObserver === "function") {
+      new window.MutationObserver(syncClips).observe(root, {
+        attributes: true,
+        attributeFilter: ["class"]
+      });
+    }
+    if (calm && calm.addEventListener) calm.addEventListener("change", syncClips);
+  }
 })();

@@ -25,6 +25,7 @@
   <section class="a11y-panel" id="a11y-panel" aria-label="Accessibility options" hidden>
     <h2 class="a11y-title">Accessibility</h2>
     <label class="a11y-row"><input type="checkbox" data-a11y-toggle="large-text"> <span>Larger text</span></label>
+    <label class="a11y-row"><input type="checkbox" data-a11y-toggle="dyslexic"> <span>Dyslexia-friendly font</span></label>
     <label class="a11y-row"><input type="checkbox" data-a11y-toggle="contrast"> <span>High contrast</span></label>
     <label class="a11y-row"><input type="checkbox" data-a11y-toggle="calm"> <span>Reduce motion</span></label>
     <label class="a11y-row"><input type="checkbox" data-a11y-toggle="underline"> <span>Underline links</span></label>
@@ -79,54 +80,60 @@
 
               <p>I went into Careers Connect wanting a first hackathon, and a chance to work with people outside my usual circle.</p>
 
-              <p>Before the hackathon, I expected development to be the hard part. Planning and scope turned out to be harder. We started with an AI calendar linked to WhatsApp, kept adding features as we disagreed, and then dropped it for a LinkedIn-style volunteering platform. Our scope was already too big, but as a first-time participant I assumed that was normal and said nothing. We rushed the build and finished with an unfinished backend and most of the work in the frontend. Gillian's session on project management suddenly made practical sense. I now raise scope concerns early instead of letting them run.</p>
+              <p>Before the hackathon, I expected development to be the hard part. Planning and scope turned out to be harder. We started with an AI calendar linked to WhatsApp, kept adding features as we disagreed, and then dropped it for a LinkedIn-style volunteering platform. Our scope was already too big, but as a first-time participant I assumed that was normal and said nothing. We rushed the build and finished with an unfinished backend and most of the work in the frontend. Gillian's session on project management suddenly made practical sense. I will now raise scope concerns early instead of letting them run.</p>
 
-              <figure class="photo photo--panel photo--tape photo--tilt-l">
-                <img src="assets/photos/Industry/planning%20board.jpeg" alt="A whiteboard headed Question of the day, filled with columns for volunteer features, organisations, an AI calendar and a food bank, plus an Informan No-Show scoring idea." width="1280" height="960" loading="lazy" decoding="async">
-                <figcaption class="photo-caption">The board where the scope got away from us.</figcaption>
-              </figure>
+              <div class="photo-cluster photo-cluster--pair">
+                <figure class="photo photo--tape photo--tilt-l">
+                  <img src="assets/photos/Industry/planning%20board.jpeg" alt="A whiteboard headed Question of the day, filled with columns for volunteer features, organisations, an AI calendar and a food bank, plus an Informan No-Show scoring idea." width="1280" height="960" loading="lazy" decoding="async">
+                  <figcaption class="photo-caption">The board where the scope got away from us.</figcaption>
+                </figure>
+                <figure class="photo photo--pin photo--tilt-r">
+                  <img src="assets/photos/Industry/planning.jpeg" alt="Four team members looking at a laptop in front of the whiteboard, with the Question of the day board above them." width="1600" height="1202" loading="lazy" decoding="async">
+                  <figcaption class="photo-caption">The team, still adding to it.</figcaption>
+                </figure>
+              </div>
 
               <figure class="circuit" data-circuit>
                 <svg viewBox="0 0 640 300" role="img" aria-labelledby="fig-scope-title">
-                  <title id="fig-scope-title">The AI calendar grows into extra features, reaches a scope overload, then resets to VolunteerHub with a finished frontend and an unfinished backend.</title>
+                  <title id="fig-scope-title">Idea one, an AI calendar with a WhatsApp link, was dropped and never built. Idea two, VolunteerHub, shipped a finished frontend and an unfinished backend.</title>
 
-                  <rect class="tag" x="24" y="40" width="150" height="56" rx="4"/>
-                  <text class="fig-hand" x="99" y="66" text-anchor="middle">AI calendar</text>
-                  <text class="fig-small" x="99" y="84" text-anchor="middle">WhatsApp idea</text>
-
-                  <path class="wire" d="M174 68 H206 V196 M206 52 V68"/>
-                  <path class="trace" data-part="features" d="M206 52 H250"/>
-                  <path class="trace" data-part="more" d="M206 96 H250"/>
-                  <path class="trace amber" data-part="overload" d="M206 152 H250"/>
-
-                  <g class="fig-tag reveal" data-part="features" style="--d:.1s">
-                    <rect class="tag" x="250" y="34" width="160" height="36" rx="4"/>
-                    <text x="264" y="57">Calendar features</text>
+                  <g class="fig-tag reveal" data-part="idea" style="--d:.05s">
+                    <rect class="tag" x="24" y="26" width="168" height="56" rx="4"/>
+                    <text class="fig-hand" x="108" y="51" text-anchor="middle">AI calendar</text>
+                    <text class="fig-small" x="108" y="70" text-anchor="middle">WhatsApp idea</text>
                   </g>
 
-                  <g class="fig-tag reveal" data-part="more" style="--d:.25s">
-                    <rect class="tag" x="250" y="78" width="160" height="36" rx="4"/>
-                    <text x="264" y="101">Volunteer features</text>
+                  <path class="trace amber" data-part="drop" d="M192 54 H248"/>
+
+                  <g class="fig-tag reveal" data-part="drop" style="--d:.2s">
+                    <rect class="amber-node" x="248" y="28" width="280" height="52" rx="4"/>
+                    <text class="amber-text" x="262" y="50">dropped</text>
+                    <text class="fig-small amber-text" x="262" y="68">never built</text>
                   </g>
 
-                  <g class="fig-tag reveal" data-part="overload" style="--d:.4s">
-                    <rect class="amber-node" x="250" y="132" width="160" height="40" rx="4"/>
-                    <text class="amber-text" x="264" y="157">Scope overload</text>
+                  <path class="wire" d="M108 82 V150"/>
+
+                  <g class="fig-tag reveal" data-part="hub" style="--d:.35s">
+                    <rect class="tag" x="24" y="150" width="168" height="64" rx="4"/>
+                    <text class="fig-hand" x="108" y="176" text-anchor="middle">VolunteerHub</text>
+                    <text class="fig-small" x="108" y="195" text-anchor="middle">LinkedIn-style</text>
                   </g>
 
-                  <path class="trace" data-part="hub" d="M330 172 V196"/>
-                  <text class="fig-small" x="340" y="190">reset</text>
+                  <path class="wire" d="M192 182 H216 M216 150 V226"/>
+                  <path class="trace" data-part="fe" d="M216 150 H252"/>
+                  <path class="trace amber" data-part="be" d="M216 226 H252"/>
 
-                  <g class="fig-tag reveal" data-part="hub" style="--d:.55s">
-                    <rect class="tag" x="250" y="200" width="340" height="74" rx="4"/>
-                    <text class="fig-hand" x="266" y="224">VolunteerHub</text>
-                    <rect class="tag" x="266" y="234" width="112" height="26" rx="3"/>
-                    <text class="fig-small" x="276" y="252">frontend</text>
-                    <rect class="tag dashed" x="392" y="234" width="130" height="26" rx="3"/>
-                    <text class="fig-small" x="402" y="252">backend unfinished</text>
+                  <g class="fig-tag reveal" data-part="fe" style="--d:.5s">
+                    <rect class="tag" x="252" y="128" width="280" height="44" rx="4"/>
+                    <text class="fig-hand" x="266" y="157">frontend finished</text>
+                  </g>
+
+                  <g class="fig-tag reveal" data-part="be" style="--d:.65s">
+                    <rect class="amber-node" x="252" y="204" width="280" height="44" rx="4"/>
+                    <text class="amber-text" x="266" y="233">backend unfinished</text>
                   </g>
                 </svg>
-                <figcaption class="fig-caption">fig. 05 &mdash; the calendar grew until scope broke, then reset to VolunteerHub.</figcaption>
+                <figcaption class="fig-caption">fig. 05 &mdash; the first idea was dropped before the build; the second shipped a finished frontend and an unfinished backend. Amber marks what did not happen.</figcaption>
               </figure>
 
               <div class="photo-cluster photo-cluster--stack">
@@ -140,25 +147,36 @@
                 </figure>
               </div>
 
+              <figure class="photo photo--panel photo--clip photo--tilt-l">
+                <img src="assets/photos/Industry/Media%20(11).jpeg" alt="A hackathon room with the VolunteerHub demo account page on the projector screen and team members standing beside a row of laptops." width="2000" height="1500" loading="lazy" decoding="async">
+                <figcaption class="photo-caption">Demo time: our sign-up page on the big screen.</figcaption>
+              </figure>
+
               <p>Nico and Seamus's talk about Tines changed what I want from a residency. I used to rank employers by a recognisable name and a good salary. Hearing about their small teams, and how much one engineer can own, made culture, autonomy and ownership of code matter more.</p>
 
-              <figure class="photo photo--panel photo--pin photo--tilt-r-2">
-                <img src="assets/photos/Industry/talk.jpeg" alt="A lecture theatre screen showing a Teams call with the Tines team, including Nico and Seamus, next to a live view of the room." width="1280" height="960" loading="lazy" decoding="async">
-                <figcaption class="photo-caption">Nico and Seamus, live from Tines.</figcaption>
-              </figure>
+              <div class="photo-cluster photo-cluster--pair">
+                <figure class="photo photo--tape photo--tilt-l">
+                  <img src="assets/photos/Industry/talk.-2jpg.jpg" alt="A lecture theatre with the slide The Tines story on the screen and two speakers at the front." width="4000" height="3000" loading="lazy" decoding="async">
+                  <figcaption class="photo-caption">Conor and Eoghan presenting.</figcaption>
+                </figure>
+                <figure class="photo photo--pin photo--tilt-r">
+                  <img src="assets/photos/Industry/talk.jpeg" alt="A lecture theatre screen showing a Teams call with the Tines team, including Nico and Seamus, next to a live view of the room." width="1280" height="960" loading="lazy" decoding="async">
+                  <figcaption class="photo-caption">Nico and Seamus, live from Tines.</figcaption>
+                </figure>
+              </div>
 
               <p>I have not decided whether I prefer a larger organisation or a smaller team, and R1 is where I want to find out. I am now looking for a field I genuinely want to explore, possibly a startup working with embedded systems.</p>
 
-              <p>I connected with Eoghan, one of the speakers, and Conor, an ISE alumnus, on LinkedIn. I will keep asking employers about code ownership and mentorship before I accept a residency.</p>
+              <p>I connected with Eoghan and Conor, both speakers and ISE alumni, on LinkedIn. I will keep asking employers about code ownership and mentorship before I accept a residency.</p>
 
               <div class="photo-cluster photo-cluster--pair">
                 <figure class="photo photo--polaroid photo--pin photo--tilt-l">
                   <img src="assets/photos/Industry/Connection-2.jpeg" alt="LinkedIn profile for Eoghan O'Mahony, Software Engineer at Tines and University of Limerick graduate." width="1080" height="1271" loading="lazy" decoding="async">
-                  <figcaption class="photo-caption">Eoghan, one of the Tines speakers.</figcaption>
+                  <figcaption class="photo-caption">Eoghan, Tines speaker and ISE alumnus.</figcaption>
                 </figure>
                 <figure class="photo photo--polaroid photo--clip photo--tilt-r">
                   <img src="assets/photos/Industry/Conections-1.jpeg" alt="LinkedIn profile for Conor Callanan, Software Engineer at Tines and University of Limerick graduate." width="1079" height="1121" loading="lazy" decoding="async">
-                  <figcaption class="photo-caption">Conor, an ISE alumnus.</figcaption>
+                  <figcaption class="photo-caption">Conor, Tines speaker and ISE alumnus.</figcaption>
                 </figure>
               </div>
             </section>

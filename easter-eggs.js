@@ -19,31 +19,6 @@
         '<circle cx="25" cy="17" r="2.4" fill="#e9a23b"/><circle cx="40" cy="20" r="2" fill="#7fbf7a"/><circle cx="24" cy="52" r="2" fill="#7f9fd0"/>'
     ),
 
-    lfcNew: wrap(
-      '<path d="M7 5h50v29c0 15-14 23-25 26C21 57 7 49 7 34V5z" fill="#c8102e" stroke="#8d0b20" stroke-width="1.4"/>' +
-        '<g fill="#fff">' +
-        '<path d="M31 27l-9-7 4 12z"/>' +
-        '<path d="M33 24c0-3 1-5 3-6l2 3c-2 1-3 3-3 6v8l-2 2z"/>' +
-        '<path d="M36 17a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>' +
-        '<path d="M39 19l5 2-5 2z"/>' +
-        '<path d="M30 36v7M34 36v7" stroke="#fff" stroke-width="1.7"/>' +
-        "</g>" +
-        '<text x="32" y="54" font-family="Georgia, serif" font-size="6.4" font-weight="700" fill="#fff" text-anchor="middle">L.F.C.</text>'
-    ),
-
-    lfcOld: wrap(
-      '<path d="M8 6h48v26c0 15-13 22-24 25C21 54 8 47 8 32V6z" fill="#f7f3e8" stroke="#1f6b3b" stroke-width="2"/>' +
-        '<path d="M8 6h48v9H8z" fill="#c8102e"/>' +
-        '<g fill="#c8102e">' +
-        '<path d="M29 30l-8-6 4 10z"/>' +
-        '<path d="M31 27c0-3 1-4 3-5l2 2c-2 1-3 2-3 5v7l-2 2z"/>' +
-        '<circle cx="36" cy="23" r="2.6"/>' +
-        '<path d="M38 24l5 2-5 2z"/>' +
-        '<path d="M29 37v6M33 37v6" stroke="#c8102e" stroke-width="1.6"/>' +
-        "</g>" +
-        '<text x="32" y="52" font-family="Georgia, serif" font-size="5.6" font-weight="700" fill="#1f6b3b" text-anchor="middle">EST 1892</text>'
-    ),
-
     cd: wrap(
       '<circle cx="32" cy="32" r="27" fill="#cfd6dd" stroke="#8d96a1" stroke-width="1.4"/>' +
         '<path d="M32 5a27 27 0 0 1 23 14L32 32z" fill="#e8b7d4" opacity=".75"/>' +
@@ -55,51 +30,10 @@
         '<path d="M32 5a27 27 0 0 1 19 8" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>'
     ),
 
-    ball: wrap(
-      '<circle cx="32" cy="32" r="26" fill="#fffdf6" stroke="#2c2c2c" stroke-width="1.8"/>' +
-        '<path d="M32 19l11 8-4 13H25l-4-13z" fill="#242424"/>' +
-        '<path d="M27 6l5 8 5-8z" fill="#242424"/>' +
-        '<path d="M8 27l10 5-2 9-9 1z" fill="#242424"/>' +
-        '<path d="M56 27l-10 5 2 9 9 1z" fill="#242424"/>' +
-        '<path d="M22 57l3-9 7 2 7-2 3 9z" fill="#242424"/>' +
-        '<path d="M32 19V7M43 27l9-5M39 40l9 8M25 40l-9 8M21 27l-9-4" fill="none" stroke="#3a3a3a" stroke-width="1.3"/>'
-    ),
-
-    f18: wrap(
-      '<path d="M32 3l3 9v10l20 12v6l-20-5v9l7 6v5l-10-4-10 4v-5l7-6v-9l-20 5v-6l20-12V12z" fill="#93a0ad" stroke="#586470" stroke-width="1.3"/>' +
-        '<path d="M32 10l2 7-2 5-2-5z" fill="#cfe6f2"/>' +
-        '<path d="M25 43l-4 12 6-2zM39 43l4 12-6-2z" fill="#7b8895"/>'
-    ),
-
-    f35: wrap(
-      '<path d="M32 4l4 14 22 11-1 6-20-4 2 9 6 7-2 4-11-4-11 4-2-4 6-7 2-9-20 4-1-6 22-11z" fill="#9daab6" stroke="#5b6773" stroke-width="1.3"/>' +
-        '<path d="M32 12l2 8-2 4-2-4z" fill="#d4e8f3"/>'
-    ),
-
-    su57: wrap(
-      '<path d="M32 3l4 17 25 9-1 5-24-3 3 11 8 7-2 4-13-4-13 4-2-4 8-7 3-11-24 3-1-5 25-9z" fill="#7d8b99" stroke="#4f5a66" stroke-width="1.2"/>' +
-        '<circle cx="32" cy="31" r="3.4" fill="#c0392b"/>' +
-        '<path d="M29 14h6l-3 8z" fill="#cfe0ec"/>'
-    ),
-
-    trigger: wrap(
-      '<g stroke="#cf3b2e" stroke-width="6.5" stroke-linecap="round" fill="none">' +
-        '<path d="M13 12c7 9 9 20 9 35"/><path d="M27 9c7 10 9 21 9 37"/><path d="M41 12c6 10 8 20 8 34"/>' +
-        "</g>" +
-        '<g stroke="#f0715f" stroke-width="2" stroke-linecap="round" fill="none" opacity=".85">' +
-        '<path d="M13 13c6 9 8 20 8 33"/><path d="M27 10c6 10 8 21 8 35"/><path d="M41 13c5 10 7 20 7 32"/>' +
-        "</g>"
-    ),
-
-    rex: wrap(
-      '<g fill="#eaf3fb" stroke="#7fa9cf" stroke-width="1.2">' +
-        '<path d="M32 42C27 30 27 18 32 8c5 10 5 22 0 34z"/>' +
-        '<path d="M32 42C27 30 27 18 32 8c5 10 5 22 0 34z" transform="rotate(-30 32 43)"/>' +
-        '<path d="M32 42C27 30 27 18 32 8c5 10 5 22 0 34z" transform="rotate(30 32 43)"/>' +
-        '<path d="M32 42C27 30 27 18 32 8c5 10 5 22 0 34z" transform="rotate(-54 32 43)"/>' +
-        '<path d="M32 42C27 30 27 18 32 8c5 10 5 22 0 34z" transform="rotate(54 32 43)"/>' +
-        "</g>" +
-        '<circle cx="32" cy="43" r="3.4" fill="#2f6fa8"/>'
+    globe: wrap(
+      '<circle cx="32" cy="32" r="23" fill="#eef4f7" stroke="#4a7fa8" stroke-width="1.6"/>' +
+        '<ellipse cx="32" cy="32" rx="10" ry="23" fill="none" stroke="#4a7fa8" stroke-width="1.3"/>' +
+        '<path d="M9 32h46M13 21c11 5 27 5 38 0M13 43c11 5 27 5 38 0" fill="none" stroke="#4a7fa8" stroke-width="1.3"/>'
     ),
 
     coffee: wrap(
@@ -128,6 +62,19 @@
     )
   };
 
+  /* the Ace Combat egg uses art from the user's own files,
+     cropped to single views in assets/eggs */
+  var PICS = {
+    top: "f18-top",
+    front: "f18-front",
+    side: "f18-side",
+    trigger: "trigger",
+    wings: "wings",
+    bird: "lfc-bird",
+    old: "lfc-old",
+    crest: "lfc-crest"
+  };
+
   var EGGS = {
     hint: {
       seed: "egg",
@@ -135,13 +82,13 @@
       text: "Find these on the rest of the pages to learn something about me."
     },
     lfc: {
-      seed: "lfcNew",
-      rain: ["lfcOld", "lfcNew"],
+      seed: "bird",
+      rain: ["bird", "old", "crest"],
       text: "Once a red, always a red. YNWA :)"
     },
     ace: {
-      seed: "f18",
-      rain: ["f35", "su57", "trigger", "rex"],
+      seed: "top",
+      rain: ["front", "side", "wings", "trigger"],
       text: "Ace Combat is my favourite game series of all time."
     },
     pc: {
@@ -152,12 +99,18 @@
     coffee: {
       seed: "coffee",
       rain: ["coffee"],
-      text: "I have a severe caffeine dependency and often need to drink at least three cups of coffee a day."
+      text: "I really like coffee. South Indian filter coffee is my favourite, and it has not helped my caffeine dependency."
     },
-    ball: {
-      seed: "ball",
-      rain: ["ball"],
-      text: "A shoutout to Abhirup, who we call Balls, who was with me for most of these projects and on call with me while I built this site at 3AM."
+    travel: {
+      seed: "globe",
+      rain: ["globe"],
+      heading: "Countries I have visited",
+      items: [
+        ["Asia", "Indonesia, Jordan, Kazakhstan, Kuwait, Malaysia, Nepal, Singapore, Thailand, Turkey, UAE, Hong Kong and Macau"],
+        ["Africa", "Mauritius"],
+        ["North America", "Bahamas, Canada, USA"],
+        ["Europe", "Denmark, Estonia, Finland, France, Germany, Italy, Russia, Spain, Switzerland, United Kingdom, Vatican City"]
+      ]
     },
     money: {
       seed: "money",
@@ -187,6 +140,9 @@
   var hintBox = null;
 
   function icon(name) {
+    if (PICS[name]) {
+      return '<img class="egg-pic" src="assets/eggs/' + PICS[name] + '.png" alt="">';
+    }
     return ICONS[name] || "";
   }
 
@@ -232,9 +188,8 @@
     var side = Math.random() < 0.5 ? "left" : "right";
     seedBtn.dataset.side = side;
     seedBtn.dataset.share = String(Math.random());
-    seedBtn.dataset.top = String(
-      side === "left" ? 0.34 + Math.random() * 0.38 : 0.14 + Math.random() * 0.26
-    );
+    /* a share of the whole sheet, so the icon sits somewhere down the page */
+    seedBtn.dataset.top = String(0.14 + Math.random() * 0.7);
   }
 
   function placeSeed() {
@@ -251,8 +206,13 @@
         ? edge + share * (gap - SEED_SIZE - edge * 2)
         : Math.max(0, (gap - SEED_SIZE) / 2);
 
-    var top = window.innerHeight * topShare;
-    top = Math.min(Math.max(top, 76), Math.max(76, window.innerHeight - SEED_SIZE - 90));
+    /* the icon scrolls with the sheet, so measure the sheet, not the window */
+    var sheetHeight = Math.max(
+      document.documentElement.scrollHeight,
+      document.body ? document.body.scrollHeight : 0
+    );
+    var top = sheetHeight * topShare;
+    top = Math.min(Math.max(top, 120), Math.max(120, sheetHeight - SEED_SIZE - 80));
 
     seedBtn.style.top = Math.round(top) + "px";
     seedBtn.style.left = side === "left" ? Math.round(offset) + "px" : "auto";
@@ -363,8 +323,23 @@
     } else {
       var text = document.createElement("p");
       text.className = "egg-text";
-      text.textContent = cfg.text;
+      text.textContent = cfg.items ? cfg.heading : cfg.text;
       note.appendChild(text);
+
+      if (cfg.items) {
+        note.classList.add("egg-note--list");
+        var list = document.createElement("dl");
+        list.className = "egg-countries";
+        cfg.items.forEach(function (row) {
+          var label = document.createElement("dt");
+          label.textContent = row[0];
+          var places = document.createElement("dd");
+          places.textContent = row[1];
+          list.appendChild(label);
+          list.appendChild(places);
+        });
+        note.appendChild(list);
+      }
     }
 
     var clock = document.createElement("p");

@@ -30,6 +30,31 @@
   font-display: swap;
 }
 
+/* only fetched when the dyslexia-friendly option is on */
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("fonts/OpenDyslexic-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("fonts/OpenDyslexic-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("fonts/OpenDyslexic-Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   --ink: #39362f;
   --ink-soft: #6c655a;
@@ -41,6 +66,17 @@
   --highlight: #f7ebad;
   --hand: "Kalam", "Segoe Print", "Bradley Hand", cursive;
   --display: "Caveat", "Segoe Print", cursive;
+}
+
+/* dyslexia-friendly option: swap both writing fonts for OpenDyslexic */
+html.a11y-dyslexic {
+  --hand: "OpenDyslexic", "Kalam", "Segoe Print", cursive;
+  --display: "OpenDyslexic", "Caveat", "Segoe Print", cursive;
+}
+
+html.a11y-dyslexic body {
+  letter-spacing: 0.012em;
+  word-spacing: 0.08em;
 }
 
 * {
@@ -111,8 +147,8 @@ body::after {
 .desk-home::after { --item: 1.24; background-image: url("assets/desk/arduino-board.svg"); }
 .desk-about::before { --item: 1; background-image: url("assets/desk/smartphone.svg"); }
 .desk-about::after { --item: 1.14; background-image: url("assets/desk/multimeter.svg"); }
-.desk-learn::before { --item: 0.68; background-image: url("assets/desk/soda-can.svg"); }
-.desk-learn::after { --item: 1.44; background-image: url("assets/desk/soldering-iron.svg"); }
+.desk-learn::before { --item: 0.68; background-image: url("assets/desk/soda-can.webp"); }
+.desk-learn::after { --item: 0.98; background-image: url("assets/desk/soldering-iron.webp"); }
 .desk-others::before { --item: 0.82; background-image: url("assets/desk/takeaway-cup.svg"); }
 .desk-others::after { --item: 1.14; background-image: url("assets/desk/breadboard.svg"); }
 .desk-professional::before { --item: 1.3; background-image: url("assets/desk/headphones.svg"); }
@@ -1312,7 +1348,8 @@ main > section + section::before {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.photo img {
+.photo img,
+.photo video {
   display: block;
   width: 100%;
   height: auto;
@@ -2402,7 +2439,7 @@ html.is-viewing-photo body {
    --------------------------------------------------------------- */
 
 .egg-seed {
-  position: fixed;
+  position: absolute;
   z-index: 60;
   width: 50px;
   height: 50px;
@@ -2429,7 +2466,9 @@ html.is-viewing-photo body {
 }
 
 .egg-seed:hover svg,
-.egg-seed:focus-visible svg {
+.egg-seed:focus-visible svg,
+.egg-seed:hover img,
+.egg-seed:focus-visible img {
   filter: brightness(1.08);
 }
 
@@ -2509,10 +2548,13 @@ body.egg-open {
   filter: drop-shadow(0 3px 4px rgba(36, 20, 8, 0.28));
 }
 
-.egg-fall svg {
+.egg-fall svg,
+.egg-fall img,
+.egg-seed img {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: contain;
 }
 
 .egg-fall--still {
@@ -2576,6 +2618,51 @@ body.egg-open {
   font-size: clamp(1.2rem, 2.6vw, 1.45rem);
   font-weight: 700;
   line-height: 1.2;
+}
+
+/* the countries note: wider, left aligned, scrolls if it must */
+
+.egg-note--list {
+  width: min(560px, calc(100vw - 26px));
+  max-height: calc(100vh - 80px);
+  overflow: auto;
+  padding: 26px 26px 14px;
+  text-align: left;
+}
+
+.egg-note--list .egg-text {
+  margin: 0 0 14px;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  text-align: center;
+}
+
+.egg-countries {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 12px;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.egg-countries dt {
+  padding-top: 3px;
+  color: var(--red);
+  font-family: var(--hand);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.egg-countries dd {
+  margin: 0;
+}
+
+.egg-note--list .egg-timer {
+  margin-top: 10px;
+  text-align: center;
 }
 
 .egg-timer {
@@ -2902,6 +2989,47 @@ body.egg-open {
   50% { transform: rotate(1.6deg); }
 }
 
+/* tower: the two top floors slip off, then get stacked again */
+
+.tower-base,
+.tower-mid,
+.tower-top {
+  transform-box: view-box;
+}
+
+.tower-base {
+  transform-origin: 100px 108px;
+  animation: tower-base 6s ease-in-out infinite;
+}
+
+.tower-mid {
+  transform-origin: 100px 78px;
+  animation: tower-mid 6s ease-in-out infinite;
+}
+
+.tower-top {
+  transform-origin: 100px 56px;
+  animation: tower-top 6s ease-in-out infinite;
+}
+
+@keyframes tower-top {
+  0%, 16% { transform: none; }
+  24%, 46% { transform: translate(-2px, 38px) rotate(-5deg); }
+  80%, 100% { transform: none; }
+}
+
+@keyframes tower-mid {
+  0%, 20% { transform: none; }
+  30%, 52% { transform: translate(4px, 26px) rotate(4deg); }
+  86%, 100% { transform: none; }
+}
+
+@keyframes tower-base {
+  0%, 32% { transform: none; }
+  42%, 56% { transform: rotate(-9deg) translateY(2px); }
+  92%, 100% { transform: none; }
+}
+
 .bob {
   animation: sketch-bob 3.4s ease-in-out infinite;
 }
@@ -3044,6 +3172,12 @@ html.a11y-calm .doodle :is(path, line, circle, ellipse, polygon, polyline) {
   stroke-dashoffset: 0 !important;
 }
 
+html.a11y-calm .tower-base,
+html.a11y-calm .tower-mid,
+html.a11y-calm .tower-top {
+  animation: none !important;
+}
+
 html.a11y-calm .pencil-frame,
 html.a11y-calm .flip-page,
 html.a11y-calm .dot,
@@ -3062,6 +3196,12 @@ html.a11y-calm .roller {
     animation: none !important;
     stroke-dasharray: none !important;
     stroke-dashoffset: 0 !important;
+  }
+
+  .tower-base,
+  .tower-mid,
+  .tower-top {
+    animation: none !important;
   }
 
   .pencil-frame,
@@ -3567,7 +3707,8 @@ html.a11y-calm .egg-fall {
   .photo-viewer,
   .page-nav,
   .coffee-stain,
-  .coffee-ring {
+  .coffee-ring,
+  .video-card {
     display: none !important;
   }
 
