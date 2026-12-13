@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/caveat-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/kalam-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261213">
+  <link rel="stylesheet" href="styles.css?v=20261213k">
 </head>
 <body class="desk desk-others" data-egg="pc">
   <a class="skip-link" href="#main">Skip to the good part</a>
@@ -47,9 +47,24 @@
           <span>Params Careers Portfolio</span>
         </a>
         <nav class="site-nav" aria-label="Portfolio">
-          <a href="index.html">&larr; Contents</a>
+          <a href="index.html#board">&larr; Contents</a>
         </nav>
         <span class="page-no" aria-label="Page 3 of 7">03</span>
+        <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="page-menu" aria-label="All pages">
+          <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <nav class="page-menu" id="page-menu" aria-label="All pages" hidden>
+          <p class="page-menu-title">Pages</p>
+          <ol>
+            <li><a href="index.html"><span class="menu-num">01</span>About Me</a></li>
+            <li><a href="learn-more.html"><span class="menu-num">02</span>Learn More</a></li>
+            <li><a href="what-i-learned-from-others.html" aria-current="page"><span class="menu-num">03</span>What I learned from others</a></li>
+            <li><a href="professional-and-industry.html"><span class="menu-num">04</span>Professional and Industry</a></li>
+            <li><a href="beyond-the-classroom.html"><span class="menu-num">05</span>Beyond the classroom</a></li>
+            <li><a href="how-i-developed-this-year.html"><span class="menu-num">06</span>How I developed this year</a></li>
+            <li><a href="where-am-i-going.html"><span class="menu-num">07</span>Where am I going</a></li>
+          </ol>
+        </nav>
       </header>
 
       <main id="main">
@@ -96,8 +111,8 @@
                 </figure>
               </div>
 
-              <p>The workshop made me question whether spending more time on a project necessarily leads to a better overall outcome. I recognised this in DevOps, where expanding the scope of my project reduced the time I had available to prepare for OOP: my grade fell from 80% at the midterm to 40% in the final. Although I enjoyed exploring additional features, I had overlooked the opportunity cost of doing so. I want to distinguish between essential requirements and optional improvements in future projects, establishing a clear stopping point before pursuing additional features.</p>
-              <p>At Astra Autolites a loose approach took me from brief to delivered automation in three days.</p>
+              <p>At <a class="trace-link" href="learn-more.html#entry-initiative">Astra Autolites</a>, a flexible approach helped me deliver an automation project in three days. In DevOps, however, expanding my project's scope reduced my OOP study time, and my grade fell from 80% at the midterm to 40% in the final. Gillian's workshop made me recognise the difference between useful flexibility and uncontrolled exploration.</p>
+              <p>In future projects, I want to separate essential requirements from optional improvements and establish a clear stopping point before pursuing additional features.</p>
             </section>
 
             <section class="entry" aria-labelledby="entry-csis" data-pencil="93" data-doodle="robot">
@@ -109,7 +124,7 @@
                 </div>
               </header>
 
-              <p>The panel made clear that AI is here to stay, and its &ldquo;AI psychosis&rdquo; warning stayed with me. What surprised me was that even experienced engineers could struggle to maintain a complete understanding of AI-generated code. This made me consider the limitations of AI in embedded systems, where software must account for physical hardware, timing and resource constraints. Working on my ESP32 macropad has made the distinction between code that appears correct and code that behaves reliably particularly relevant to me. I now want to develop a more systematic approach to testing individual components before integrating them. The discussion also sparked my interest in verification engineering and the processes used to establish confidence in software.</p>
+              <p>The panel made clear that AI is here to stay, and its &ldquo;AI psychosis&rdquo; warning stayed with me. What surprised me was that even experienced engineers could struggle to maintain a complete understanding of AI-generated code. This made me consider the limitations of AI in embedded systems, where software must account for physical hardware, timing and resource constraints.</p><p>My <a class="trace-link" href="how-i-developed-this-year.html#entry-macropad">ESP32 macropad</a> showed me that convincing code can behave unreliably on hardware. I want to trace generated logic and test components before integration. This reinforced my interest in verification engineering.</p>
 
               <figure class="photo photo--panel photo--clip photo--tilt-r-2">
                 <img src="assets/photos/WILFO/CSIS-1.jpeg" alt="The AI at work panel on stage at the CSIS Hackathon, seen from the audience." width="1600" height="1200" loading="lazy" decoding="async">
@@ -132,7 +147,7 @@
                 </div>
               </header>
 
-              <p>Eoin's session was less about technology than about the people and decisions behind two startups.</p>
+
 
               <div class="photo-cluster photo-cluster--pair">
                 <figure class="photo photo--tape photo--tilt-l">
@@ -145,9 +160,9 @@
                 </figure>
               </div>
 
-              <p>He built his first company with two close university friends and stressed the value of co-founders whose strengths complement your own. That applies to software teams too: shared enthusiasm is not enough without different skills and perspectives.</p>
+              <p>Eoin built his first company with two close university friends and stressed the value of co-founders whose strengths complement your own. In future group projects, I want to identify teammates' strengths before dividing the work, rather than everyone gravitating towards familiar tasks.</p>
               <p>Adaptability mattered as much. His first idea tracked hospital patients through Wi-Fi signal strength, but COVID-19 forced a pivot to contact tracing and tracking items in production. A solid plan can still be overturned by events, so noticing early that something is not working is a skill.</p>
-              <p>His practical advice was to talk to more people, be candid rather than overly polite, and look for problems others have. My next step is to ask one honest question at each event, not just introduce myself.</p>
+              <p>He advised networking, speaking candidly and identifying problems others face. My next step is to ask one honest question at each event, not just introduce myself.</p>
             </section>
 
             <section class="entry" aria-labelledby="entry-whopathon" data-pencil="97" data-doodle="code">
@@ -159,7 +174,7 @@
                 </div>
               </header>
 
-              <p>The Whopathon was a professional engagement activity: a startup-style sprint with a partner. We built Vibcheck, a concept for checking AI-generated code for security problems, using AI to produce our first checklist and website.</p>
+              <p>The Whopathon was a startup-style sprint with a partner. We built Vibcheck, a concept for checking AI-generated code for security problems, using AI to produce our first checklist and website.</p>
 
               <div class="photo-cluster photo-cluster--stack">
                 <figure class="photo photo--wide photo--tape photo--tilt-l">
@@ -208,7 +223,7 @@
                 <figcaption class="fig-caption">fig. 04 &mdash; the Vibcheck pipeline. The last stage was never built.</figcaption>
               </figure>
 
-              <p>I also liked working from the business problem rather than the build alone. We may continue over the Christmas break, starting with the analysis component.</p>
+              <p>I also enjoyed starting with a business problem rather than a technology. If we continue Vibcheck over Christmas, I want to build and test a minimal analysis component before improving the interface.</p>
             </section>
 
             <section class="entry entry-closing" aria-labelledby="entry-meta" data-pencil="99" data-doodle="loopArrow">
@@ -220,7 +235,7 @@
                 </div>
               </header>
 
-              <p>Birgit's international career, Eoin's pivot and Gillian's lesson about opportunity cost all point to adaptability, and moving from India to Ireland asked the same of me. The CSIS panel and the Whopathon added a harder one: confidence in software has to be earned.</p>
+              <p>Birgit's international career, Eoin's pivot and Gillian's workshop challenged the idea that progress follows a fixed route, as did moving to Ireland. During my residencies, I want to adapt rather than treat changing direction as failure. The AI panel and Whopathon reinforced the importance of evidence over appearances.</p>
             </section>
           </div>
 
@@ -235,7 +250,7 @@
         <p class="fin">&mdash; fin &mdash;</p>
         <p class="footer-line">Params Careers Portfolio &mdash; a working notebook.</p>
         <div class="footer-row">
-          <a href="index.html">&larr; Contents</a>
+          <a href="index.html#board">&larr; Contents</a>
           <a href="#top">Top &uarr;</a>
           <span>page 03 / 07</span>
         </div>
@@ -243,10 +258,10 @@
 
     </div>
   </div>
-  <script src="viewer.js?v=20261213" defer></script>
-  <script src="assets/vendor/rough.js?v=20261213" defer></script>
-  <script src="site.js?v=20261213" defer></script>
-  <script src="doodles.js?v=20261213" defer></script>
-  <script src="easter-eggs.js?v=20261213" defer></script>
+  <script src="viewer.js?v=20261213k" defer></script>
+  <script src="assets/vendor/rough.js?v=20261213k" defer></script>
+  <script src="site.js?v=20261213k" defer></script>
+  <script src="doodles.js?v=20261213k" defer></script>
+  <script src="easter-eggs.js?v=20261213k" defer></script>
 </body>
 </html>

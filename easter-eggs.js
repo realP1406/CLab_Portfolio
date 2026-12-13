@@ -352,6 +352,22 @@
     document.body.classList.add("egg-open");
     closeBtn.focus({ preventScroll: true });
 
+    /* the note is marked modal, so Tab must stay inside it */
+    note.addEventListener("keydown", function (event) {
+      if (event.key !== "Tab" || !overlay) return;
+      var items = note.querySelectorAll('a[href], button, iframe, [tabindex]:not([tabindex="-1"])');
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
     var left = 20;
     var counter = clock.querySelector(".egg-count");
     timer = window.setInterval(function () {

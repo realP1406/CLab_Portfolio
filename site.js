@@ -240,9 +240,9 @@
     }
 
     if (!booted && !motionOff()) {
-      var labels = board.querySelectorAll(".callout[data-leader]");
+      var boardLabels = board.querySelectorAll(".callout[data-leader]");
 
-      Array.prototype.forEach.call(labels, function (link, index) {
+      Array.prototype.forEach.call(boardLabels, function (link, index) {
         var key = link.getAttribute("data-leader");
         var delay = 120 + index * 110;
         var marks = board.querySelectorAll('[data-leader="' + key + '"]');
@@ -268,6 +268,8 @@
 
   try {
     var pageName = window.location.pathname.split("/").pop() || "index.html";
+    /* pretty URLs drop the .html, so compare the names the links use */
+    if (pageName.indexOf(".") === -1) pageName += ".html";
     var visited = JSON.parse(window.sessionStorage.getItem("params-visited") || "[]");
     if (!Array.isArray(visited)) visited = [];
     if (pageName !== "index.html" && visited.indexOf(pageName) === -1) visited.push(pageName);
@@ -343,9 +345,10 @@
   var readButton = document.querySelector("[data-read-aloud]");
   var readLabel = readButton ? readButton.querySelector("[data-read-label]") : null;
   var synth = window.speechSynthesis;
+  var canSpeak = Boolean(synth) && typeof window.SpeechSynthesisUtterance === "function";
 
   if (readButton) {
-    if (!synth) {
+    if (!canSpeak) {
       readButton.hidden = true;
     } else {
       var reading = false;
@@ -406,15 +409,26 @@
         }
 
         voice.onend = function () {
+          window.clearTimeout(watchdog);
           el.classList.remove("is-reading");
           if (token === run) speakFrom(list, at + 1, token);
         };
         voice.onerror = function () {
+          window.clearTimeout(watchdog);
           el.classList.remove("is-reading");
           if (token === run) stopReading();
         };
 
         synth.speak(voice);
+
+        /* a browser with no installed voice never starts or ends the
+           utterance, so stop instead of hanging on the first block */
+        var watchdog = window.setTimeout(function () {
+          if (token !== run || !reading) return;
+          if (synth.speaking || synth.pending) return;
+          el.classList.remove("is-reading");
+          stopReading();
+        }, 1500);
       }
 
       readButton.addEventListener("click", function () {
@@ -447,5 +461,44 @@
       });
     }
     if (calm && calm.addEventListener) calm.addEventListener("change", syncClips);
+  }
+
+  /* ---------- pages menu ---------- */
+
+  var menuBtn = document.querySelector(".menu-trigger");
+  var menuPanel = document.getElementById("page-menu");
+
+  if (menuBtn && menuPanel) {
+    var closeMenu = function (focusBack) {
+      menuPanel.hidden = true;
+      menuBtn.setAttribute("aria-expanded", "false");
+      if (focusBack) menuBtn.focus({ preventScroll: true });
+    };
+
+    menuBtn.addEventListener("click", function () {
+      var open = menuPanel.hidden;
+      menuPanel.hidden = !open;
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        var first = menuPanel.querySelector("a");
+        if (first) first.focus({ preventScroll: true });
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (menuPanel.hidden || event.key !== "Escape") return;
+      event.preventDefault();
+      closeMenu(true);
+    });
+
+    document.addEventListener("click", function (event) {
+      if (menuPanel.hidden) return;
+      if (event.target.closest(".page-menu") || event.target.closest(".menu-trigger")) return;
+      closeMenu(false);
+    });
+
+    menuPanel.addEventListener("click", function (event) {
+      if (event.target.closest("a")) closeMenu(false);
+    });
   }
 })();

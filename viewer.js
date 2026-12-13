@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const photoImages = Array.from(document.querySelectorAll(".photo img"));
+  const photoImages = Array.from(document.querySelectorAll(".photo img:not(.video-still)"));
   if (!photoImages.length) return;
 
   const photos = [];
