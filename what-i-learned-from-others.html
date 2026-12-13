@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/caveat-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/kalam-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261213">
 </head>
 <body class="desk desk-others" data-egg="pc">
   <a class="skip-link" href="#main">Skip to the good part</a>
@@ -29,6 +29,7 @@
     <label class="a11y-row"><input type="checkbox" data-a11y-toggle="contrast"> <span>High contrast</span></label>
     <label class="a11y-row"><input type="checkbox" data-a11y-toggle="calm"> <span>Reduce motion</span></label>
     <label class="a11y-row"><input type="checkbox" data-a11y-toggle="underline"> <span>Underline links</span></label>
+    <button class="a11y-row a11y-read" type="button" data-read-aloud aria-pressed="false"><span class="a11y-read-mark" aria-hidden="true">&#9654;</span> <span data-read-label>Read aloud</span></button>
     <p class="a11y-note">Saved in this browser.</p>
     <button class="a11y-reset" type="button" data-a11y-reset>Reset</button>
   </section>
@@ -95,9 +96,8 @@
                 </figure>
               </div>
 
-              <p>My takeaway was that I had a naive view: either no plan, or a rigid one followed regardless. Effective planning sits in between, with enough structure to stay on track and enough flexibility to adapt.</p>
-              <p>My projects show both sides. At Astra Autolites a loose approach took me from brief to delivered automation in three days. In the Block 1.1 DevOps project, uncontrolled scope ate my OOP study time and my grade fell from 80% at the midterm to 40% in the final.</p>
-              <p>The macropad is the exception, since the goal there is learning. Elsewhere I now set boundaries and milestones first, and keep room to adapt.</p>
+              <p>The workshop made me question whether spending more time on a project necessarily leads to a better overall outcome. I recognised this in DevOps, where expanding the scope of my project reduced the time I had available to prepare for OOP: my grade fell from 80% at the midterm to 40% in the final. Although I enjoyed exploring additional features, I had overlooked the opportunity cost of doing so. I want to distinguish between essential requirements and optional improvements in future projects, establishing a clear stopping point before pursuing additional features.</p>
+              <p>At Astra Autolites a loose approach took me from brief to delivered automation in three days.</p>
             </section>
 
             <section class="entry" aria-labelledby="entry-csis" data-pencil="93" data-doodle="robot">
@@ -109,14 +109,13 @@
                 </div>
               </header>
 
-              <p>The AI panel at the CSIS Hackathon made clear that AI is here to stay, so the useful question is how to use it well. The warning that stayed with me was &ldquo;AI psychosis&rdquo;: developers becoming so reliant that they lose track of what their code does. It surprised me that experienced engineers fall into this too.</p>
+              <p>The panel made clear that AI is here to stay, and its &ldquo;AI psychosis&rdquo; warning stayed with me. What surprised me was that even experienced engineers could struggle to maintain a complete understanding of AI-generated code. This made me consider the limitations of AI in embedded systems, where software must account for physical hardware, timing and resource constraints. Working on my ESP32 macropad has made the distinction between code that appears correct and code that behaves reliably particularly relevant to me. I now want to develop a more systematic approach to testing individual components before integrating them. The discussion also sparked my interest in verification engineering and the processes used to establish confidence in software.</p>
 
               <figure class="photo photo--panel photo--clip photo--tilt-r-2">
                 <img src="assets/photos/WILFO/CSIS-1.jpeg" alt="The AI at work panel on stage at the CSIS Hackathon, seen from the audience." width="1600" height="1200" loading="lazy" decoding="async">
               </figure>
 
-              <p>That challenged my habits. I use AI to explore unfamiliar tools and speed up development, but a productivity tool can quietly start doing the thinking. I now review generated work before I trust it, and keep solving problems on my own where I can.</p>
-              <p>The panel also widened the career picture. One speaker moved from computer science into pre-silicon verification engineering, close to the hardware work I want. I asked how on LinkedIn and they accepted, though no reply yet.</p>
+              <p>One speaker had moved into pre-silicon verification engineering, close to the hardware work I want. I asked how on LinkedIn and they accepted, though no reply yet.</p>
 
               <figure class="photo photo--message photo--tape photo--tilt-l-2">
                 <img src="assets/photos/WILFO/CSIS-2.jpeg" alt="LinkedIn screenshot showing Tadhg Ryan, Verification Engineer at Qualcomm, and a message from me about the AI panel." width="1080" height="1051" loading="lazy" decoding="async">
@@ -171,7 +170,7 @@
                 </figure>
               </div>
 
-              <p>AI made the early stage fast, but we never built the automated code parser, the hardest and most important part. That is the gap between something that looks like a product and something that works, and it shows that AI shortens the start, not the need for technical understanding.</p>
+              <p>Developing Vibcheck made me recognise how easily a polished interface can create the impression of a complete product. Although we produced a website and checklist, the absence of an automated parser meant that a central part of our intended functionality remained incomplete. In future hackathons, I want to prioritise validating the core technical functionality before investing heavily in its presentation.</p>
 
               <figure class="circuit" data-circuit>
                 <svg viewBox="0 0 640 170" role="img" aria-labelledby="fig-vibcheck-title">
@@ -221,7 +220,7 @@
                 </div>
               </header>
 
-              <p>Birgit's international career, Eoin's pivot and Gillian's flexible planning all point to adaptability. Moving from India to Ireland asked the same of me, and ISE's alternating residencies keep testing it. It is the small, everyday adjustments that count most.</p>
+              <p>Birgit's international career, Eoin's pivot and Gillian's lesson about opportunity cost all point to adaptability, and moving from India to Ireland asked the same of me. The CSIS panel and the Whopathon added a harder one: confidence in software has to be earned.</p>
             </section>
           </div>
 
@@ -244,10 +243,10 @@
 
     </div>
   </div>
-  <script src="viewer.js" defer></script>
-  <script src="assets/vendor/rough.js" defer></script>
-  <script src="site.js" defer></script>
-  <script src="doodles.js" defer></script>
-  <script src="easter-eggs.js" defer></script>
+  <script src="viewer.js?v=20261213" defer></script>
+  <script src="assets/vendor/rough.js?v=20261213" defer></script>
+  <script src="site.js?v=20261213" defer></script>
+  <script src="doodles.js?v=20261213" defer></script>
+  <script src="easter-eggs.js?v=20261213" defer></script>
 </body>
 </html>

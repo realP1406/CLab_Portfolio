@@ -3289,6 +3289,43 @@ html.a11y-calm .roller {
   line-height: 1;
 }
 
+.a11y-read {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.a11y-read[hidden] {
+  display: none;
+}
+
+.a11y-read-mark {
+  flex: none;
+  width: 16px;
+  text-align: center;
+  font-size: 0.7rem;
+}
+
+.a11y-read[aria-pressed="true"] {
+  color: var(--red);
+}
+
+/* the block being read aloud */
+article .is-reading {
+  background: var(--highlight);
+  box-shadow: 0 0 0 5px var(--highlight);
+  border-radius: 2px;
+}
+
+html.a11y-contrast article .is-reading {
+  background: #4a4437;
+  box-shadow: 0 0 0 5px #4a4437;
+}
+
 .a11y-row {
   display: flex;
   align-items: center;

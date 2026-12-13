@@ -338,6 +338,101 @@
     });
   }
 
+  /* ---------- read aloud: the browser speaks the page ---------- */
+
+  var readButton = document.querySelector("[data-read-aloud]");
+  var readLabel = readButton ? readButton.querySelector("[data-read-label]") : null;
+  var synth = window.speechSynthesis;
+
+  if (readButton) {
+    if (!synth) {
+      readButton.hidden = true;
+    } else {
+      var reading = false;
+      var run = 0;
+
+      function setReadState(on) {
+        reading = on;
+        readButton.setAttribute("aria-pressed", on ? "true" : "false");
+        if (readLabel) readLabel.textContent = on ? "Stop reading" : "Read aloud";
+      }
+
+      function stopReading() {
+        run += 1;
+        synth.cancel();
+        var marks = document.querySelectorAll(".is-reading");
+        for (var i = 0; i < marks.length; i++) marks[i].classList.remove("is-reading");
+        setReadState(false);
+      }
+
+      function readBlocks() {
+        var article = document.querySelector("article");
+        if (!article) return [];
+        var all = article.querySelectorAll("h1, h2, h3, p, li, figcaption");
+        var list = [];
+        for (var i = 0; i < all.length; i++) {
+          var el = all[i];
+          if (el.closest && el.closest("nav, .page-nav, footer")) continue;
+          if (el.classList.contains("kicker")) continue;
+          if (!el.textContent.replace(/\s+/g, "").length) continue;
+          list.push(el);
+        }
+        return list;
+      }
+
+      function speakFrom(list, at, token) {
+        if (!reading || token !== run) return;
+        if (at >= list.length) {
+          stopReading();
+          return;
+        }
+
+        var el = list[at];
+        var text = el.textContent.replace(/\s+/g, " ").trim();
+        if (!text) {
+          speakFrom(list, at + 1, token);
+          return;
+        }
+
+        var voice = new SpeechSynthesisUtterance(text);
+        voice.lang = "en-GB";
+        voice.rate = 0.95;
+
+        el.classList.add("is-reading");
+        try {
+          el.scrollIntoView({ block: "center", behavior: motionOff() ? "auto" : "smooth" });
+        } catch (error) {
+          el.scrollIntoView();
+        }
+
+        voice.onend = function () {
+          el.classList.remove("is-reading");
+          if (token === run) speakFrom(list, at + 1, token);
+        };
+        voice.onerror = function () {
+          el.classList.remove("is-reading");
+          if (token === run) stopReading();
+        };
+
+        synth.speak(voice);
+      }
+
+      readButton.addEventListener("click", function () {
+        if (reading) {
+          stopReading();
+          return;
+        }
+        var list = readBlocks();
+        if (!list.length) return;
+        run += 1;
+        setReadState(true);
+        speakFrom(list, 0, run);
+      });
+
+      window.addEventListener("pagehide", stopReading);
+    }
+  }
+
   if (clips.length) {
     syncClips();
     /* first attempt can land before the file is ready */
