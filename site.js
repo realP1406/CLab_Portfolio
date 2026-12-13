@@ -463,6 +463,33 @@
     if (calm && calm.addEventListener) calm.addEventListener("change", syncClips);
   }
 
+  /* ---------- goal destination highlight ---------- */
+
+  var goalTimer = 0;
+
+  function markGoal() {
+    var id = window.location.hash.replace("#", "");
+    if (!id) return;
+    var hit = document.getElementById(id);
+    if (!hit || !hit.closest) return;
+    var card = hit.closest("[data-goal]");
+    if (!card) return;
+    window.clearTimeout(goalTimer);
+    card.classList.remove("goal-hit");
+    void card.offsetWidth;
+    card.classList.add("goal-hit");
+    goalTimer = window.setTimeout(function () {
+      card.classList.remove("goal-hit");
+    }, 900);
+  }
+
+  window.addEventListener("hashchange", markGoal);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", markGoal);
+  } else {
+    markGoal();
+  }
+
   /* ---------- pages menu ---------- */
 
   var menuBtn = document.querySelector(".menu-trigger");

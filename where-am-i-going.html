@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/caveat-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/kalam-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261213k">
+  <link rel="stylesheet" href="styles.css?v=20261213o">
 </head>
 <body class="desk desk-going" data-egg="lfc">
   <a class="skip-link" href="#main">Skip to the good part</a>
@@ -80,7 +80,7 @@
             </span>
             <p class="kicker">Portfolio &middot; page 07 / 07</p>
             <h1 id="page-title">Where am I going</h1>
-            <p class="subpage-intro">I began the module focused on technical ability. I now want employers to see me as reliable, collaborative and adaptable alongside my technical skills.</p>
+            <p class="subpage-intro">I began the module focused on technical ability. I now recognise that engineering also requires managing commitments, questioning assumptions and working reliably with others. I want my residencies to develop both sides of that identity.</p>
           </header>
 
           <figure class="circuit" data-circuit>
@@ -125,7 +125,7 @@
 
           <div class="entries">
 
-            <section class="entry" aria-labelledby="goal-embedded" data-pencil="121" data-doodle="chip">
+            <section class="entry" id="goal-01" data-goal aria-labelledby="goal-embedded" data-pencil="121" data-doodle="chip">
               <header class="entry-head">
                 <span class="entry-num" aria-hidden="true">01</span>
                 <div>
@@ -137,7 +137,7 @@
               <p><a class="trace-link" href="how-i-developed-this-year.html#entry-macropad">Embedded systems</a> is where my interest started. By 21 June 2027 I will complete two independent projects that use soldering, logic analysis, embedded C and an RTOS. I will give them two hours a week and publish each one on GitHub. I will review progress at the end of every month.</p>
             </section>
 
-            <section class="entry" aria-labelledby="goal-network" data-pencil="123" data-doodle="nodes">
+            <section class="entry" id="goal-02" data-goal aria-labelledby="goal-network" data-pencil="123" data-doodle="nodes">
               <header class="entry-head">
                 <span class="entry-num" aria-hidden="true">02</span>
                 <div>
@@ -147,9 +147,10 @@
               </header>
 
               <p>Networking is where I am least confident. By 28 February 2027 I will reach 125 LinkedIn connections and attend three professional or social events. At each event, I will initiate at least one conversation and record a useful takeaway. I want to build genuine professional relationships rather than simply collect connections.</p>
+              <p class="goal-reference-line"><a class="goal-reference trace-link" href="what-i-learned-from-others.html#entry-eoin">building on <span class="goal-reference-dot" aria-hidden="true">&middot;</span> Eoin's session</a></p>
             </section>
 
-            <section class="entry" aria-labelledby="goal-balance" data-pencil="125" data-doodle="scales">
+            <section class="entry" id="goal-03" data-goal aria-labelledby="goal-balance" data-pencil="125" data-doodle="scales">
               <header class="entry-head">
                 <span class="entry-num" aria-hidden="true">03</span>
                 <div>
@@ -159,9 +160,10 @@
               </header>
 
               <p>After the intensity of the IB, I need habits that last. By 31 March 2027, I will follow a routine balancing study, recreation and rest for eight consecutive weeks. Each Sunday, I will check whether I followed it on at least five days and adjust the following week's plan.</p>
+              <p class="goal-reference-line"><a class="goal-reference trace-link" href="what-i-learned-from-others.html#entry-gillian">building on <span class="goal-reference-dot" aria-hidden="true">&middot;</span> managing commitments</a></p>
             </section>
 
-            <section class="entry" aria-labelledby="goal-academic" data-pencil="127" data-doodle="chart">
+            <section class="entry" id="goal-04" data-goal aria-labelledby="goal-academic" data-pencil="127" data-doodle="chart">
               <header class="entry-head">
                 <span class="entry-num" aria-hidden="true">04</span>
                 <div>
@@ -172,7 +174,8 @@
 
               <p>I want at least five percentage points more than my first-semester average by 30 May 2027. I will do five focused study sessions a week, revise before lectures and test myself with practice questions. A focused session means 50 minutes without my phone.</p>
 
-              <p>I will review all four goals on the first Sunday of each month and keep a short note of what changed.</p>
+              <p> I will review all four goals on the first Sunday of each month and keep a short note of what changed.</p>
+              <p class="goal-reference-line"><a class="goal-reference trace-link" href="how-i-developed-this-year.html#entry-ibdp">building on <span class="goal-reference-dot" aria-hidden="true">&middot;</span> academic research</a></p>
             </section>
 
             <section class="entry" aria-labelledby="entry-resources" data-pencil="129" data-doodle="bookStack">
@@ -225,9 +228,22 @@
                       <td>3, 4</td>
                       <td>Study-skills workshops and a quiet place for the five focused sessions each week.</td>
                     </tr>
+                    <tr>
+                      <th scope="row" class="resource-title"><a href="https://www.mheducation.com/highered/mhp/product/practical-electronics-inventors-fourth-edition.html" target="_blank" rel="noopener">Practical Electronics for Inventors</a><span class="resource-meta">Paul Scherz and Simon Monk &middot; 4th ed. &middot; 2016</span></th>
+                      <td>Book</td>
+                      <td>1</td>
+                      <td>To strengthen my understanding of circuit design and troubleshooting, applying this knowledge when designing circuits for my independent embedded projects.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="resource-title"><a href="https://www.oreilly.com/library/view/making-embedded-systems/9781098151539/" target="_blank" rel="noopener">Making Embedded Systems: Design Patterns for Great Software</a><span class="resource-meta">Elecia White &middot; 2nd ed. &middot; 2024</span></th>
+                      <td>Book</td>
+                      <td>1</td>
+                      <td>To understand reliable firmware architecture, concurrency and hardware constraints, applying these principles when improving my ESP32 macropad.</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
+              <p class="resource-note">Both books are planned reading for goal 1, not completed reading.</p>
 
             </section>
 
@@ -252,9 +268,9 @@
 
     </div>
   </div>
-  <script src="assets/vendor/rough.js?v=20261213k" defer></script>
-  <script src="site.js?v=20261213k" defer></script>
-  <script src="doodles.js?v=20261213k" defer></script>
-  <script src="easter-eggs.js?v=20261213k" defer></script>
+  <script src="assets/vendor/rough.js?v=20261213o" defer></script>
+  <script src="site.js?v=20261213o" defer></script>
+  <script src="doodles.js?v=20261213o" defer></script>
+  <script src="easter-eggs.js?v=20261213o" defer></script>
 </body>
 </html>

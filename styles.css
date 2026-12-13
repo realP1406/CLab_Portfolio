@@ -672,6 +672,93 @@ html.a11y-contrast .trace-link {
   text-decoration-thickness: 2px;
 }
 
+/* a pencil cross-reference from a reflection to a SMART goal */
+.goal-reference-line {
+  margin: 12px 0 20px;
+}
+
+.goal-reference {
+  display: inline-block;
+  max-width: 100%;
+  padding-bottom: 2px;
+  color: var(--ink-soft);
+  font-family: var(--hand);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  white-space: normal;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  transition: background-size 0.18s ease, color 0.18s ease;
+}
+
+.goal-reference-mark {
+  margin-right: 2px;
+  font-family: var(--display);
+}
+
+.goal-reference:hover,
+.goal-reference:focus-visible {
+  background-size: 100% 1px;
+}
+
+.goal-reference:focus-visible {
+  outline: 2px dashed var(--red);
+  outline-offset: 3px;
+}
+
+html.a11y-contrast .goal-reference {
+  color: #16140f;
+}
+
+/* arriving at a goal from a cross-reference flashes a pencil mark */
+.entry[data-goal] {
+  scroll-margin-top: 26px;
+}
+
+.entry[data-goal] .entry-num {
+  position: relative;
+}
+
+.entry.goal-hit .entry-num::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -4px;
+  height: 6px;
+  background: rgba(232, 196, 76, 0.65);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: goal-highlight 800ms ease-out;
+}
+
+@keyframes goal-highlight {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  45% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+html.a11y-calm .goal-reference {
+  transition: none;
+}
+
+html.a11y-calm .entry.goal-hit .entry-num::after {
+  animation: none;
+  transform: scaleX(1);
+  opacity: 0.55;
+}
+
 .margin-note {
   display: flex;
   align-items: center;
@@ -1745,6 +1832,21 @@ html.a11y-contrast .trace-link {
 .resource-table tbody td:nth-child(2),
 .resource-table tbody td:nth-child(3) {
   white-space: nowrap;
+}
+
+.resource-table tbody th.resource-title {
+  min-width: 13rem;
+  white-space: normal;
+}
+
+.resource-table .resource-meta {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-family: var(--hand);
+  font-size: 0.74rem;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .resource-table tbody tr:last-child th,
@@ -4044,6 +4146,18 @@ html.a11y-calm .egg-fall {
     break-after: avoid;
   }
 
+  .entry-head,
+  .resource-table thead {
+    break-inside: avoid;
+  }
+
+  /* tall photographs shrink to fit one sheet with their caption */
+  .photo img {
+    max-height: 160mm;
+    width: auto;
+    max-width: 100%;
+  }
+
   .doc-shelf {
     break-before: avoid;
   }
@@ -4061,9 +4175,43 @@ html.a11y-calm .egg-fall {
   a {
     color: #000;
   }
+
+  /* cross-reference labels print as plain pencil notes */
+  .goal-reference {
+    color: #000;
+    background-image: none;
+  }
+
+  /* keep a resource row on one sheet */
+  .resource-table tr {
+    break-inside: avoid;
+  }
+
+  /* never leave a caption behind on the next sheet */
+  .photo figcaption,
+  .circuit figcaption {
+    break-before: avoid;
+  }
+
+  /* flat photos fragment cleanly; tilted ones can split from their caption */
+  .photo {
+    transform: none !important;
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .goal-reference {
+    transition: none;
+  }
+
+  .entry.goal-hit .entry-num::after {
+    animation: none;
+    transform: scaleX(1);
+    opacity: 0.55;
+  }
+
   .circuit .flow {
     animation: none;
   }
